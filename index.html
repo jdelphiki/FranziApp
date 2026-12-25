@@ -1,0 +1,479 @@
+<!doctype html><html lang="de"><head><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./180.png"><link rel="icon" href="./192.png"><meta name="theme-color" content="#105748"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FranziApp · Reiseplanung für die Alpen</title>
+<style>#manager{background:white;border:1px solid #cdd9d0;border-radius:15px;margin:0 0 16px;padding:15px}#manager summary{font-size:17px}#manager summary span{float:right}#reload,#now{background:#145f51;color:white;margin:6px 0 15px}#now{margin:0}#manager progress{margin-top:14px}
+*{box-sizing:border-box}body{margin:0;background:#f4f4ed;color:#153832;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,nav{max-width:1180px;padding:0 24px;margin:auto}nav,.row,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{justify-content:space-between;padding-block:19px}nav b{font-size:19px;letter-spacing:-.7px}nav a{font-size:14px;text-decoration:none}a{color:inherit}header{position:relative;background:#123e38;isolation:isolate;border-radius:22px;overflow:hidden;padding:32px;color:#fff}header svg{position:absolute;right:0;bottom:0;width:58%;z-index:-1}h1,h2,h3,p{margin:0}h1{font:normal clamp(31px,4vw,50px)/1.2 Georgia;margin:9px 0 14px;letter-spacing:-1px}h2{font-size:22px;letter-spacing:-.65px}h3{font-size:16px;margin:12px 0 5px}small,.hint,footer{font-size:13px;color:#526962}header small{color:#d8eabc}header p{max-width:510px}section{margin:18px 0;background:white;border-radius:18px;border:1px solid #e1e6dc;padding:23px;scroll-margin:12px}.row{justify-content:space-between}label{font-weight:550;font-size:13px}select,button,input{font:inherit;color:inherit;cursor:pointer;border:1px solid #cdd9d0;border-radius:9px;background:white;padding:9px 12px;max-width:100%}input{width:78px}label input,label select{display:block;margin-top:4px}button:hover,select:hover{border-color:#277769}button.on{color:white;background:#145f51;border-color:#145f51}.tabs{gap:5px}.tabs button{padding:7px 12px}summary{cursor:pointer;color:#196653;font-weight:600}details{margin-top:14px}details p,.hint{margin-top:9px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0}.stats div{padding:15px;border-radius:13px;background:#eff4ec}.stats div:first-child{background:#d9ecce}.stats b{font-size:24px;display:block;letter-spacing:-.7px}.stats span{font-size:13px;color:#38564c}.scroll{overflow:auto;margin-top:14px;max-height:490px}table{border-collapse:separate;border-spacing:0;text-align:right;width:100%;font-size:14px}td,th{padding:10px;white-space:nowrap;border-bottom:1px solid #e5ebe6}th{position:sticky;top:0;background:#f2f5ef;z-index:1;font-size:13px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white}th:first-child{z-index:2;background:#f2f5ef}tr.mark td{background:#dbeddb;font-weight:650}th button,td button{background:none;padding:1px;border:none;font-weight:600;text-align:inherit}td button{text-decoration:underline;text-underline-offset:3px}tr:hover td{background:#f5f6e8}.heat{display:grid;gap:3px;min-width:800px;font-size:12px;align-items:center;text-align:center}.heat button{padding:0;height:26px;border-radius:4px;border:0}.heat button:hover,.heat button:focus{outline:2px solid #102f28}.heat .focus{box-shadow:inset 0 0 0 1.5px #163a35}.heat b{text-align:left}.heat .hd{background:none;font-weight:650}.heat .hd.sel{background:#193f38;color:white}.legend{display:flex;gap:6px;align-items:center;font-size:13px;margin-top:12px;flex-wrap:wrap}.chip{padding:4px 10px;border-radius:6px;color:#133a34}#readout{padding:12px;background:#f1f5ee;border-radius:10px;margin-top:12px;min-height:48px}.bar{height:142px;display:flex;gap:5px;align-items:end;margin:16px 0 8px}.bar button{flex:1;min-width:0;padding:3px 0;font-size:12px;background:#afd4bf;border:0;border-radius:5px}.bar .best{background:#ecc071}.bar .on{background:#10594d}.bar button:hover{outline:2px solid #123}.dot{display:inline-block;width:10px;height:10px;border-radius:100%;margin-right:6px}footer{padding:10px 0 40px}#station{max-width:100%}#criteria{margin-top:15px}.muted{color:#65736e;font-weight:400}.pill{background:#e2edda;border-radius:30px;font-size:13px;padding:5px 13px}.notice{border-left:3px solid #d5983c;padding-left:12px;margin:10px 0}#filters{margin-top:14px}
+@media(max-width:720px){main,nav{padding-inline:10px}section,header{padding:15px}header svg{opacity:.32;width:90%}.stats{grid-template-columns:1fr 1fr}.stats div{padding:10px}.stats b{font-size:21px}nav .tabs{display:none}.bar{gap:2px}.bar button{font-size:10px;padding-inline:0}#periods button{padding-inline:6px;font-size:12px}.tabs button{padding:7px 9px}h2{font-size:19px}select{font-size:14px}.row>*{max-width:100%}td,th{padding:9px 7px}.heat{min-width:810px}}
+[hidden]{display:none!important}#query{width:320px;cursor:text}#find,#results{margin-top:10px}#found{min-width:0}#find button,#loadPlace{background:#145f51;color:white}button:disabled{opacity:.6}#station{margin-top:10px}.bar{overflow-x:auto}.bar button{min-width:20px}#chart{padding-bottom:4px}#gridnote{margin-top:10px}#rankModels td:last-child{font-weight:bold}#modelheadline{font-size:16px}#models h3{margin-top:24px}#history,#stable{scroll-margin:20px}.priority{background:#edf4ee;padding:14px;border-radius:12px;margin:14px 0}.priority input{display:inline-block;width:17px;height:17px;accent-color:#145f51;vertical-align:middle;margin:0 4px 0 0}.priority>label{font-size:15px;font-weight:700}#toggles{margin-top:12px}#toggles label{font-weight:500;cursor:pointer}#deltaText{font-size:14px}input[type=date]{width:152px}.gap{margin:14px 0}#feedback,#modelstatus,#cacheInfo{font-size:13px;font-weight:600;color:#276b54;margin:8px 0}#periods .on,#example{background:#145f51;color:white}.bar{position:relative;overflow:visible;margin:0 0 32px;padding:0;gap:3px}.bar button{position:relative;min-width:0;font-size:11px}.bar button span{position:absolute;top:calc(100% + 6px);left:0;color:#526962;font-weight:bold}.bar.compact{gap:1px}.bar.compact button{border-radius:3px}#chart button:hover{outline:2px solid #0e4b40}#months button{font-size:12px;padding:6px 9px}#spanInfo{text-align:right}#gridnote p{margin:6px 0}.scroll{scrollbar-color:#adc9b9 #edf2eb}.heat{min-width:0}#selected{font-size:16px}#planner label{min-width:0}#planner .row{justify-content:flex-start;column-gap:18px}#planner .gap{justify-content:space-between}#planner .tabs button{font-size:13px}#winners{font-size:16px;color:#175c4b;font-weight:600}
+@media(max-width:720px){#planner .row{gap:10px}#planner .tabs{gap:4px}#planner .tabs button{padding:7px;font-size:12px}#planner label:has(input[type=date]){width:calc(50% - 5px)}input[type=date]{padding:7px 4px}#planner label:has(#place),#place{width:100%}#planner label:has(#duration),#planner label:has(#mode){width:calc(50% - 5px)}#mode,#duration{width:100%}}
+nav{padding-block:14px}nav b{font-size:23px}nav span{font-size:14px;color:#577268}
+#planner{background:#123e38;color:white;margin-top:8px}#planner small,#planner #feedback,#planner .hint,#planner summary{color:#d8e9de}
+#planner input,#planner select,#planner button{color:#153832;background:#f8faf6}
+#planner button.on,#planner #periods button.on{background:#f6cb81;border-color:#f6cb81;color:#163f37}
+#planner .priority{background:#255149}#planner details{display:inline-block;vertical-align:top;margin:6px 20px 0 0;font-size:13px}
+#planner details[open]{display:block}#planner .row:first-child{justify-content:space-between}
+#overview .hint{margin-top:5px}#overview .notice{font-size:13px}#overview .gap{margin:6px 0}#overview details{font-size:14px;margin-top:7px}
+#overview .bar{height:116px}#chart button{min-width:0}#chart button span{font-size:11px;white-space:nowrap}#chart button:last-child span{right:0;left:auto}
+#views{gap:7px}#views button{font-size:14px}#views + section,#analysis>section:not(#overview){margin-top:8px}
+#moreHistory,#moreStable{margin-top:14px;font-size:13px}#weeks .hint{font-size:12px}
+#planner #feedback{font-size:13px;font-weight:400}#overview .stats{margin-block:12px}
+@media(max-width:720px){nav span{font-size:12px}#planner details{display:block}#views button{font-size:12px}#planner .row.gap{gap:12px}#chart button span{font-size:10px}}
+#getModel,#fetchStation{display:none!important}
+#state{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:12px;color:#245747;margin:0 0 12px;gap:4px}
+#fav[aria-pressed=true]{background:#105748;color:white}
+@media(max-width:720px){input,select{font-size:16px;max-width:100%;min-width:0}button,select,input{min-height:42px}
+#planner>.row:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:10px}
+#planner label,section,.row>*{min-width:0}#planner>.row:first-child select,input[type=date]{width:100%}
+main{padding:10px}section{padding:12px}#station,#selected{width:100%}#chart button{min-height:0}}
+</style></head><body>
+<nav><b>△ FranziApp</b><span>Historisches Wanderwetter · Alpen</span></nav>
+<main><div id="state"><span id="stamp"></span><span id="offline">Offline-Status wird geprüft …</span></div><section id="planner">
+<div class="row"><label>Reiseziel<select id="place"></select></label><button id="fav">☆ Merken</button>
+<label>Früheste Anreise<input type="date" id="from" value="2027-06-01" min="2027-01-01" max="2027-12-31" required></label>
+<label>Letzter Reisetag<input type="date" id="until" value="2027-09-30" min="2027-01-01" max="2028-11-30" required></label>
+<label>Reisedauer<select id="duration"><option value="1">1 Tag</option><option value="7" selected>7 Tage</option><option value="14">14 Tage</option></select></label>
+<label>Anreisetage<select id="mode"><option value="1">Montags · KW</option><option value="all">Jeden Tag</option><option value="6">Samstags</option><option value="0">Sonntags</option></select></label></div>
+<div class="row gap"><div><small>Zeitraum direkt wählen</small><div class="tabs" id="seasons"><button id="summer">Sommer</button><button id="autumn">Herbst</button><button id="holidays">Sommerferien</button></div></div><div><small>Rückblick</small><div id="periods" class="tabs"></div></div></div>
+<div id="cacheInfo"></div><div id="feedback" role="status"></div><button id="retry" hidden>Erneut versuchen</button>
+<details><summary>Messstationen und Datenquellen</summary><div class="priority"><label><input id="autoData" type="checkbox" checked> Stationsmessungen bevorzugen</label><div class="tabs" id="toggles"></div><p class="hint">Nur vollständige Tage aus geeigneten Stationen. Ohne passende Messung verwendet die App ERA5.</p></div></details><details><summary id="rules"></summary><div id="criteria" class="tabs"></div><p class="hint">Alle vier Kriterien müssen erfüllt sein. Temperatur als Mittel, Niederschlag und Sonne als Summe, Wind als höchster Stundenwert. Die Böen sind separat abrufbar.</p></details></section>
+<div id="analysis" hidden><section id="overview"><div class="row"><h2 id="hero"></h2><span class="pill" id="range"></span></div><p id="winners" class="hint"></p><div id="gridnote"></div><div class="row gap"><label>Reise auswählen<select id="selected"></select></label><small id="spanInfo"></small></div><div class="scroll"><div id="chart" class="bar"></div></div><small>Passende Tage pro Reise · Dunkelgrün markiert die Auswahl, Gold weitere Bestwerte.</small>
+<div class="stats" id="stats"></div><details><summary>Risiko und Datenquellen im Detail</summary><div id="risk"></div><p id="originText" class="hint"></p><details><summary>Herkunft der Werte für diese Reise</summary><div id="breakdown" class="scroll"></div><p class="hint">Pro Messgröße und Monat muss eine Station an mindestens 90 % der Kalendertage alle neun Stundenwerte liefern. Die App wählt eine Station je Größe und Monat nach Entfernung und Höhendifferenz. Maximal 10 km und 250 Höhenmeter, ab 1.800 m maximal 3 km und 150 Höhenmeter. Die Reihen können über die Jahre unterschiedliche Stationen und Modellanteile enthalten. </p></details><div id="deltaText" class="priority"></div></details><details><summary>Einzelne Reisejahre</summary><div class="scroll" id="annual"></div></details></section>
+<div class="tabs" id="views"><button data-view="history">Historische Auswertung</button><button data-view="stable">Stabilität</button><button data-view="map">Heatmap</button><button data-view="all">Orte</button><button data-view="obs">Messstationen</button><button data-view="models">Modelle</button></div>
+<section id="history"><div class="row"><h2>Historische Auswertung</h2><select hidden id="filter" aria-label="Wochen filtern"><option value="1" selected>Montags · KW</option><option value="all">Jeden Tag</option><option value="6">Samstags</option><option value="0">Sonntags</option></select></div><p class="hint">Nach passenden Tagen sortiert. Wähle eine Zeile für die Details.</p><div id="weeks" class="scroll"></div><button id="moreHistory"></button></section>
+<section id="map"><div class="row"><h2>Heatmap nach Jahren</h2><select class="metric" id="hm" aria-label="Heatmap-Messgröße"></select></div><div class="tabs gap" id="months"></div><div id="legend" class="legend"></div><div class="scroll"><div id="cells" class="heat"></div></div><div id="readout"></div><p class="hint" id="maphint"></p></section>
+<section id="stable"><div class="row"><h2>Stabilität</h2><select hidden id="sfilter" aria-label="Starttage Stabilität"></select><select class="metric" id="sm" aria-label="Messgröße für Stabilität"></select></div><p class="hint" id="stablehint"></p><div class="scroll" id="matrix"></div><button id="moreStable"></button><h3 id="blocktitle"></h3><div id="blocks" class="scroll"></div><p class="hint">Die Blöcke überschneiden sich nicht. Unterschiede zwischen ihnen können auch durch einzelne ungewöhnliche Jahre entstehen.</p></section>
+<section id="models"><div class="row"><h2>Modellvergleich für die Reisezeit</h2><select id="model"><option value="both">ERA5, CERRA und IFS</option><option value="cerra">ERA5 und CERRA</option><option value="ecmwf_ifs">ERA5 und IFS</option><option value="icon_d2">ERA5 und ICON-D2</option></select></div>
+<p id="modelnote" class="hint"></p><div class="tabs gap"><button id="getModel">Vergleich für diesen Ort laden</button><select id="variable"><option value="3">Windmaximum</option><option value="0">Temperatur</option><option value="1">Niederschlag</option><option value="2">Sonnenstunden</option></select></div>
+<p id="modelstatus" role="status"></p><div class="scroll" id="modeltable"></div>
+<p class="hint">Verglichen werden unveränderte Modelle in ihren gemeinsamen Jahren. Für Spitzenwerte gelten deine Kriterien. Messfehler werden nur an identischen, vollständigen Tagen berechnet. </p></section>
+<section id="obs"><div class="row"><h2>Messstation im Vergleich</h2><label><input id="show" type="checkbox" checked style="display:inline;width:auto"> Anzeigen</label></div><div id="obsbody"><select id="station" aria-label="Messstation"></select><button id="fetchStation" hidden>Messdaten abrufen</button><p class="hint" id="metstatus" role="status"></p><div id="comparison"></div></div></section>
+<section id="all"><h2>Alle Ziele</h2><p class="hint">Messanteil = Anteil der vier Bewertungskriterien mit Messung über alle betrachteten Tage im Suchzeitraum. ⚠ Gipfel oder deutliche Höhendifferenz zum Raster. Jeweils der beste Zeitraum nach deinen Kriterien. Bei Gleichstand beziehen sich die Kennzahlen auf den ersten Starttermin.</p><div id="targets" class="scroll"></div></section>
+</div><footer><p>Bearbeitete Wetterdaten von <a href="https://open-meteo.com/">Open-Meteo</a> und <a href="https://meteostat.net/">Meteostat</a> mit <a href="https://meteostat.net/providers">Datenlieferanten</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Stundenwerte gefiltert, kombiniert und zu Tageswerten aggregiert.</p><b>Rückblick, keine Vorhersage.</b> Ortswerte können deutlich von den Bedingungen einer Tour abweichen. Diese Auswertung beurteilt weder Wegzustand noch Gewittergefahr. Überlappende Reisezeiträume sind statistisch abhängig.<details><summary>Datenbasis und Berechnung</summary><p>Die Hauptansicht, Heatmaps, Stabilität und Risiken verwenden je nach Einstellung Messungen und ERA5 über <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a> mit vorgegebener Zielhöhe. Enthält bearbeitete Copernicus Climate Change Service Informationen. Die Darstellung basiert auf den neun Stundenwerten mit Endzeiten 09–17 Uhr Ortszeit. Trocken bedeutet 0 mm im Stundenwert. Sonnenschein wird in Stunden angezeigt. Prozentwerte sind historische Häufigkeiten, keine Wahrscheinlichkeitsprognosen.</p><p><a href="https://dev.meteostat.net/data/timeseries/hourly">Meteostat</a> liefert den Stationskatalog und Messreihen verschiedener Wetterdienste. Modellbasierte Ersatzwerte werden ausgefiltert. Das Auswahlmenü enthält bis zu fünf nahe Stationen aus dem geprüften Katalog. Entfernungen sind Luftlinien-Näherungen. Der Vergleich nutzt ausschließlich Tage mit neun vorhandenen Werten je Größe. Eine Station kann in einem anderen Tal liegen.</p><p>⚠ kennzeichnet Zielhöhen ab 1.800 m oder eine Differenz zur mittleren ERA5-Rasterhöhe ab 500 m in beide Richtungen. Diese Grenzen sind selbst gewählte Hinweise und keine Sicherheitsgrenzen. Die Rasterhöhe ist keine Stationshöhe.  Es zählen nur vollständige Suchzeiträume. Historische Reisen beginnen am selben Monatstag und dauern die gewählte Anzahl aufeinanderfolgender Kalendertage, auch im Schaltjahr. Der 29. Februar wird nicht als Starttag verglichen.</p><p>Planungsjahr 2027 · Für Winterreisen kann der letzte Reisetag in 2028 liegen.</p></details></footer></main>
+<script>
+
+const $=id=>document.getElementById(id),html=(id,s)=>$(id).innerHTML=s;
+const periods=[5,10,15,20,25],sum=a=>a.reduce((s,v)=>s+v,0),avg=a=>sum(a)/a.length;
+const fmt=(x,k=1)=>x==null?'–':x.toFixed(k).replace('.',','),pct=x=>fmt(x*100,0)+' %',num=id=>+$(id).value;
+const options=a=>a.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([on,...cells])=>'<tr class="'+(on?'mark':'')+'">'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const button=i=>'<button onclick="selectWeek('+i+')">'+week(i)+'</button>';
+const params=[['lo','Mind. °C',8,-40,45],['hi','Max. °C',26,-40,50],['rain','Niederschlag bis mm',1,0,500],['sun','Sonne ab h',3,0,9],['wind','Wind bis km/h',30,0,300]];
+const names=['Temperaturmittel','Niederschlag','Sonnenstunden','Windmaximum','Höchsttemperatur','Niederschlagsstunden','Längste Trockenphase','Stärkste Böe','Wanderqualität','Schlechtwetterrisiko'];
+const units=[' °C',' mm',' h',' km/h',' °C',' h',' h',' km/h','',''];
+const greens=['#ebc4ac','#f3e2be','#d5e6bf','#92c5a7','#50a383'],blues=['#eef4f6','#d2e7fb','#aacfed','#83aedc','#6591cb'],warm=['#b5d5ef','#d6e5e6','#f4e3b5','#f8c283','#ea9474'];
+const scales=[[5,12,18,24],[.1,1.01,5,15],[1,3,5,7],[10,20,30,50],[8,15,20,27],[1,3,5,7],[2,4,6,8],[15,30,45,60]];
+
+function good(d){let [lo,hi,rain,sun,wind]=settings;return d[0]>=lo&&d[0]<=hi&&d[1]<=rain&&d[2]>=sun&&d[3]<=wind}
+function stats(ys,start){
+ const weeks=ys.map(y=>y.slice(y.offset[start],y.offset[start]+lengthDays)),counts=weeks.map(w=>w.filter(good).length),days=weeks.flat(),sorted=counts.slice().sort((a,b)=>a-b);
+ const runs=weeks.map(w=>{let run=0;return w.some(d=>{run=good(d)?0:run+1;return run>=3})});
+ return {start,counts,runs,med:(sorted[Math.floor((ys.length-1)/2)]+sorted[Math.floor(ys.length/2)])/2,worst:sorted[0],mean:avg(counts),ok:avg(counts.map(x=>+(x>=minGood))),bad:avg(counts.map(x=>+(x<=maxBad))),three:avg(runs.map(Number)),wet:days.filter(d=>d[1]>settings[2]).length/ys.length,m:units.slice(0,8).map((_,j)=>avg(days.map(d=>d[j])))}
+}
+function tops(a){return a.filter(x=>x.mean===Math.max(...a.map(v=>v.mean)))}
+function metric(x,j){return j===8?x.ok*100:j===9?x.bad*100:x.m[j]}
+const value=(v,j)=>fmt(v,j>=8?0:1)+(j>=8?' %':units[j]);
+
+const safe=s=>String(s).replace(/[^\p{L}\p{M}\d .,'’()\-\/]/gu,'').trim().slice(0,90);
+function message(id,s){$(id).textContent=s}
+let places,near,terrain,catalog,weather,db;
+const ms=86400000,iso=t=>new Date(t).toISOString().slice(0,10),stamp=s=>Date.parse(s+'T00:00:00Z');
+const monthKeys=(first,last)=>{
+ const keys=[];
+ for(let date=new Date(first);date<=last;date.setUTCMonth(date.getUTCMonth()+1,1))keys.push(iso(date).slice(0,7));
+ return keys
+};
+const endOfMonth=key=>Date.UTC(+key.slice(0,4),+key.slice(5),0);
+
+let n='Leutasch',k=10,i=0,lengthDays=7,minGood,maxBad,settings,startDays,dates,endYear,baseYear,sortBy=1,dir=-1,expandRows=false,selectedMonth,cache,full,series,rankings,r,epoch=0;
+const fields=[3,1,2,7,0],fieldTitle={0:'Temperatur',1:'Niederschlag',2:'Sonnenschein',3:'Wind',7:'Böen'};
+const linked={0:[0,4],1:[1,5,6],2:[2],3:[3],7:[7]},fieldFor=[0,1,2,3,0,1,1,7];
+const refs={'Wilder Kaiser':'Ellmauer Halt','Achensee':'Pertisau','Drei Zinnen':'Dreizinnenhütte','Watzmann':'Mittelspitze','Hohe Munde':'Westgipfel','Hochkönig':'Gipfel','Wendelstein':'Gipfel','Tegernsee':'Stadt'};
+const monthNames='Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split(' ');
+const de=t=>iso(t).slice(5).split('-').reverse().join('.')+'.';
+function kw(t){
+ const thursday=t+(4-(new Date(t).getUTCDay()||7))*ms;
+ return 'KW '+(1+Math.floor((thursday-Date.UTC(new Date(thursday).getUTCFullYear(),0,1))/(7*ms)))
+}
+const week=a=>(new Date(dates[a]).getUTCDay()===1&&lengthDays>1?kw(dates[a])+' · ':'')+de(dates[a])+(lengthDays===1?'':'–'+de(dates[a]+(lengthDays-1)*ms));
+const dateFor=(t,y)=>{const a=new Date(t);return Date.UTC(y+a.getUTCFullYear()-2027,a.getUTCMonth(),a.getUTCDate())};
+const years=(count,end=endYear)=>Array.from({length:count},(_,j)=>end-count+j+1);
+const monthList=y=>monthKeys(dateFor(dates[0],y),dateFor(dates.at(-1),y));
+const need=ys=>[...new Set(ys.flatMap(monthList))];
+const available=(id,ys)=>ys.every(y=>{
+     const last=dateFor(dates.at(-1),y);
+     return monthList(y).every(m=>weather[id]?.[m]?.length>=new Date(Math.min(last,endOfMonth(m))).getUTCDate())
+    });
+function prepare(){
+ n=$('place').value; lengthDays=num('duration');
+ minGood=Math.ceil(lengthDays*5/7);maxBad=Math.floor(lengthDays*2/7);
+ settings=params.map(([id])=>num(id));
+ if(params.some(([id])=>!$(id).checkValidity()||!$(id).value)||settings[0]>settings[1])throw Error('Bitte die Grenzen für Wandertage prüfen.');
+ let start=stamp($('from').value),last=stamp($('until').value);
+ if(!$('from').checkValidity()||!$('until').checkValidity()||!Number.isFinite(start+last)||last<start+(lengthDays-1)*ms||last-start>=365*ms)throw Error('Wähle mindestens '+lengthDays+' und höchstens 365 Tage. Beginne 2027 und wähle für den Jahreswechsel ein Ende in 2028.');
+ dates=Array.from({length:(last-start)/ms+1},(_,a)=>start+a*ms);
+ endYear=+asof.slice(0,4);while(dateFor(last,endYear)>stamp(asof))endYear--;
+ startDays=dates.map((_,j)=>j).filter(j=>j+lengthDays<=dates.length&&iso(dates[j]).slice(5)!=='02-29');
+ if(!startDays.length)throw Error('Für den 29. Februar allein gibt es zu wenige Vergleichsjahre.');
+ if(!candidates().length)setMode('all');
+ selectedMonth=iso(start).slice(0,7);cache=new Map();
+}
+function candidates(){
+ const mode=$('mode').value;
+ return startDays.filter(a=>mode==='all'||mode==='top'||new Date(dates[a]).getUTCDay()===+mode)
+}
+function shown(){return candidates()}
+function rankedStarts(){
+ return candidates().sort((a,b)=>r[b].mean-r[a].mean||r[b].ok-r[a].ok||r[a].bad-r[b].bad||a-b)
+}
+function shortList(list,id){
+ const btn=$(id);btn.hidden=list.length<=5;btn.textContent=expandRows?'Nur fünf anzeigen':'Alle '+list.length+' Starttermine im Zeitraum anzeigen';
+ return expandRows?list:list.slice(0,5)
+}
+function setMode(mode){for(let id of ['mode','filter','sfilter'])$(id).value=mode}
+function monthFor(place,key,mixed){
+ const raw=weather[place][key];
+ if(!mixed)return raw;
+ const cacheKey=place+'|'+key;
+ if(cache.has(cacheKey))return cache.get(cacheKey);
+ const h=places[place][2],peak=h>=1800;
+ const valid=near[place].filter(([km,id,label,z])=>weather[id]?.[key]&&km<=(peak?3:10)&&Math.abs(h-z)<=(peak?150:250));
+ const result=raw.map(row=>{let day=row.slice();day.sources={};return day});
+ if($('autoData').checked)for(const field of fields){
+  if(!$('use'+field).checked)continue;
+  const ok=day=>day&&linked[field].every(j=>Number.isFinite(day[j]));
+  let possible=valid.map(st=>{
+   const values=weather[st[1]][key];
+   return {st,values,count:values.filter(ok).length,rank:st[0]+Math.abs(st[3]-h)/40}
+  }).filter(x=>x.count>=new Date(endOfMonth(key)).getUTCDate()*.9).sort((a,b)=>a.rank-b.rank||b.count-a.count);
+  if(!possible.length)continue;
+  const {st,values}=possible[0];
+  values.forEach((v,a)=>{
+   if(!ok(v))return;
+   for(const j of linked[field])result[a][j]=v[j];
+   result[a].sources[field]=st
+  })
+ }
+ cache.set(cacheKey,result);return result
+}
+function timeline(id,ys,mixed=false){
+ return ys.map(y=>{
+  const first=dateFor(dates[0],y),last=dateFor(dates.at(-1),y),items=[];
+  let key='',month;
+  for(let t=first;t<=last;t+=ms){
+   const code=iso(t);
+   if(code.slice(0,7)!==key){key=code.slice(0,7);month=monthFor(id,key,mixed)}
+   items.push(month[+code.slice(8)-1])
+  }
+  items.offset=dates.map(t=>(dateFor(t,y)-first)/ms);
+  items.year=y;items.first=first;
+  return items
+ })
+}
+const trip=(year,a)=>year.slice(year.offset[a],year.offset[a]+lengthDays);
+const dayAt=(id,time)=>weather[id]?.[iso(time).slice(0,7)]?.[new Date(time).getUTCDate()-1];
+const byScore=ys=>tops(candidates().map(a=>stats(ys,a)));
+const bestText=best=>best.length===candidates().length&&best.length>1?'Alle gleichauf':best.slice(0,3).map(x=>week(x.start)).join(', ')+(best.length>3?' + '+(best.length-3)+' weitere':'');
+function calculate(reset){
+ cache.clear();
+ const count=periods.filter(p=>available(n,years(p))).at(-1);
+ full=timeline(n,years(count),true);series=full.slice(-k);
+ rankings=periods.map(p=>p<=count?Object.fromEntries(startDays.map(a=>[a,stats(full.slice(-p),a)])):null);
+ r=rankings[periods.indexOf(k)];
+ if(reset||!shown().includes(i))i=byScore(series)[0].start;
+ selectedMonth=iso(dates[i]).slice(0,7);
+}
+
+function selectWeek(a){
+ if(!startDays.includes(a))return;
+ i=a;selectedMonth=iso(dates[i]).slice(0,7);
+ if(!shown().includes(i)){setMode('all');refresh(false);return}
+ draw()
+}
+function draw(){
+ const best=byScore(series),x=r[i],raw=byScore(timeline(n,years(k)));
+ html('hero',n+' · '+week(i));message('range',series[0].year+'–'+endYear+' · '+k+' Jahre');
+ const win=best.map(b=>b.start),list=shown();
+ message('winners','Beste Anreise · '+bestText(best)+' mit Ø '+fmt(best[0].mean,2)+' von '+lengthDays+' passenden Tagen.');
+ $('selected').replaceChildren(...list.map(a=>new Option(week(a),a)));$('selected').value=i;
+ const scope=de(dates[0])+' bis '+de(dates.at(-1));
+ message('spanInfo',scope+' · '+list.length+' Starttermine · 8–17 Uhr');
+ for(const id of ['history','stable','map','all','models','obs']){
+   const head=$(id).querySelector('h2');
+   head.dataset.title??=head.textContent;head.textContent=head.dataset.title+' · '+scope
+ }
+ const monthly=list.length>36;
+ $('chart').style.minWidth=Math.max(250,list.length*(monthly?4:26))+'px';
+ $('chart').classList.toggle('compact',monthly);
+ html('chart',list.map((a,j)=>{
+  let text=week(a)+' · '+fmt(r[a].mean,2)+' passende Tage',newMonth=j===0||de(dates[a]).slice(3)!==de(dates[list[j-1]]).slice(3);
+  return '<button aria-label="'+text+'" title="'+text+'" onclick="selectWeek('+a+')" class="'+(a===i?'on':win.includes(a)?'best':'')+'" style="height:'+(18+82*r[a].mean/lengthDays)+'%">'+(monthly?'':list.length>20?new Date(dates[a]).getUTCDate():de(dates[a]))+(newMonth?'<span>'+monthNames[new Date(dates[a]).getUTCMonth()].slice(0,3)+'</span>':'')+'</button>'
+ }).join(''));
+ const scroller=$('chart').parentElement,active=$('chart').querySelector('.on');
+ if(active)scroller.scrollLeft=active.offsetLeft-scroller.clientWidth/2;
+ const card=(v,s)=>'<div><b>'+v+'</b><span>'+s+'</span></div>';
+ html('stats',card(fmt(x.mean)+' / '+lengthDays,'Ø passende Tage')+card(Math.round(x.ok*k)+' von '+k,'Jahre mit ≥ '+minGood+' passend')+card(pct(x.bad),'Höchstens '+maxBad+' passend')+(lengthDays>1?card(pct(x.three),'3+ ungeeignete Tage in Folge'):card(value(x.m[2],2),'Ø Sonnenschein')));
+ html('risk','Median <b>'+fmt(x.med)+'</b> · Niedrigster Wert <b>'+x.worst+' / '+lengthDays+'</b> ('+x.counts.flatMap((v,l)=>v===x.worst?[series[l].year]:[]).join(', ')+')<p class="hint">Schlechtwetterrisiko bedeutet höchstens '+maxBad+' passende Tage. Auch Hitze, Kälte, Wind oder zu wenig Sonne zählen.</p>');
+ html('annual',table(['Jahr','Passende Tage','Sonne / Tag','Niederschlag / Tag','3+ ungeeignet in Folge'],series.map(y=>{let a=stats([y],i);return [false,y.year,a.mean+' / '+lengthDays,value(a.m[2],2),value(a.m[1],1),lengthDays<3?'–':a.three?'Ja':'Nein']}).reverse()));
+ html('deltaText','<b>'+ (win.join()!==raw.map(x=>x.start).join()?'Die besten Starttermine ändern sich.':'Die besten Starttermine bleiben gleich.')+'</b> Nur ERA5 · '+bestText(raw)+' (Ø '+fmt(raw[0].mean,2)+').');
+ sourcesView();historyTable();heat();stability();comparison()
+}
+function sortWeeks(j){dir=sortBy===j?-dir:([0,3,6,7].includes(j)?1:-1);sortBy=j;historyTable()}
+function historyTable(){
+ const cells=x=>[x.start,x.mean,x.m[2],x.wet,x.m[0],x.ok,x.bad,x.three,x.med,x.worst];
+ let a=shortList(rankedStarts().map(s=>r[s]).sort((x,y)=>dir*(cells(x)[sortBy]-cells(y)[sortBy])),'moreHistory');
+ html('weeks',table(['Reisezeitraum','Ø gut','Sonne / Tag','Ø Regentage','Ø Temp.','≥ '+minGood+' gut','≤ '+maxBad+' gut','3+ in Folge¹','Median','Minimum'].map((h,j)=>'<button onclick="sortWeeks('+j+')">'+h+(j===sortBy?(dir>0?' ↑':' ↓'):' ↕')+'</button>'),a.map(x=>[x.start===i,button(x.start),fmt(x.mean),value(x.m[2],2),fmt(x.wet),value(x.m[0],0),pct(x.ok),pct(x.bad),lengthDays<3?'–':pct(x.three),fmt(x.med),x.worst]))+'<p class="hint">¹ Mindestens drei ungeeignete Tage hintereinander. Wochentage beziehen sich auf das Planungsjahr. Verglichen werden identische Startdaten.</p>')
+}
+function heat(){
+ const j=num('hm'),risk=j===9,quality=j===8;
+ const colors=quality?['#ecb7a3','#96d1ac']:risk?['#96d1ac','#ecb7a3']:j===2?['#faf3d8','#f6e5a1','#f5d274','#f4b745','#ed963d']:j===0||j===4?warm:j===6?greens:blues;
+ const labels=quality?['Ungeeignet','Passend']:risk?['Mehr als '+maxBad+' passend','Höchstens '+maxBad+' passend']:['< '+fmt(scales[j][0],2),...scales[j].map(v=>'≥ '+String(v).replace('.',','))].map(s=>s+units[j]);
+ html('legend',colors.map((c,m)=>'<span class="chip" style="background:'+c+'">'+labels[m]+'</span>').join(''));
+ const valid=(risk?startDays:dates.map((_,j)=>j)).filter(a=>!iso(dates[a]).endsWith('02-29')),months=[...new Set(valid.map(a=>iso(dates[a]).slice(0,7)))];
+ if(!months.includes(selectedMonth))selectedMonth=months[0];
+ html('months',months.map(m=>'<button class="'+(m===selectedMonth?'on':'')+'" onclick="selectedMonth=this.value;heat()" value="'+m+'">'+monthNames[+m.slice(5)-1].slice(0,3)+' '+m.slice(2,4)+'</button>').join(''));
+ const cols=valid.filter(a=>iso(dates[a]).startsWith(selectedMonth));
+ $('cells').style.cssText='grid-template-columns:48px repeat('+cols.length+',minmax(19px,1fr));min-width:'+Math.max(145,48+cols.length*24)+'px';
+ let out='<b>Jahr</b>';
+ for(const a of cols)out+='<button class="hd '+((risk?a===i:a>=i&&a<i+lengthDays)?'sel':'')+'" '+(r[a]?'onclick="selectWeek('+a+')"':'disabled')+'>'+new Date(dates[a]).getUTCDate()+'</button>';
+ for(let l=k-1;l>=0;l--){
+  out+='<b>'+(series[l].year+Number(selectedMonth.slice(0,4))-2027)+'</b>';
+  for(const a of cols){
+   const d=series[l][series[l].offset[a]],level=quality?+good(d):risk?+(r[a].counts[l]<=maxBad):scales[j].filter(t=>d[j]>=t).length;
+   out+='<button aria-label="'+de(dates[a])+' '+(j>=8?labels[level]:value(d[j],j))+'" class="'+((risk?a===i:a>=i&&a<i+lengthDays)?'focus':'')+'" style="background:'+colors[level]+'" onmouseenter="readDay('+l+','+a+')" onfocus="readDay('+l+','+a+')" onclick="readDay('+l+','+a+')"></button>'
+  }
+ }
+ html('cells',out);readDay(k-1,cols.includes(i)?i:cols[0]);
+ message('maphint',risk?'Jede Spalte zeigt die Reise ab diesem Tag.':'Zelle für Tageswerte wählen. Umrandet ist die ausgewählte Reise. Der 29. Februar zählt innerhalb einer Reise mit, hat aber keine eigene Spalte.')
+}
+function readDay(l,a){
+ const y=series[l],d=y[y.offset[a]],t=y.first+ms*y.offset[a];
+ html('readout',num('hm')===9?'<b>'+week(a)+' · '+new Date(t).getUTCFullYear()+'</b> · '+r[a].counts[l]+' / '+lengthDays+' passend':'<b>'+de(t)+new Date(t).getUTCFullYear()+' · '+(good(d)?'Passend':'Ungeeignet')+'</b> · '+[0,4,1,5,6,2,3,7].map(j=>names[j]+' '+value(d[j],j)+' ('+(d.sources[fieldFor[j]]?.[2]||'ERA5')+')').join(' · '))
+}
+function stability(){
+ const j=num('sm'),limit=[1,.5,.5,3,1,.5,.5,5,10,10][j],unit=j>=8?' Prozentpunkte':units[j];
+ html('stablehint','Nach passenden Tagen im gewählten Rückblick sortiert. '+(j===8?'Anteil der Jahre mit mindestens '+minGood+' passenden Tagen. ':j===9?'Anteil der Jahre mit höchstens '+maxBad+' passenden Tagen. ':'Tagesmittel im Reisezeitraum. ')+'Spannweite über geladene Zeiträume. Grün bis '+fmt(limit)+unit+', Gelb bis '+fmt(2*limit)+unit+', darüber Rot. Orientierungswerte, keine Prognose.'+(full.length<25?' Weitere Jahre im Export unvollständig.':''));
+ html('matrix',table(['Zeitraum',...periods.map(y=>y+' J.'),'Spannweite'],shortList(rankedStarts(),'moreStable').map(a=>{
+ let vals=rankings.filter(Boolean).map(z=>metric(z[a],j)),delta=Math.max(...vals)-Math.min(...vals);
+ return [a===i,button(a),...periods.map((_,l)=>vals[l]==null?'–':value(vals[l],j)),vals.length<2?'–':'<span class="dot" style="background:'+(delta<=limit+1e-8?'#329268':delta<=limit*2+1e-8?'#e7b246':'#ce6849')+'"></span>'+fmt(delta)+(j>=8?' Pp.':unit)]
+ })));
+ html('blocktitle','Fünfjahresblöcke · '+week(i));
+ html('blocks',table(['Zeitraum',names[j],'Ø gute Tage','Ø Temperatur','Sonne / Tag','Niederschlag / Tag'],periods.filter(y=>y<=full.length).map(y=>{
+ let x=stats(full.slice(y-5,y),i);return [false,full[y-5].year+'–'+full[y-1].year,value(metric(x,j),j),fmt(x.mean),value(x.m[0],0),value(x.m[2],2),value(x.m[1],1)]
+ })))
+}
+
+function sourcesView(){
+ const block=series.flatMap(y=>trip(y,i)),all=series.flat(),h=places[n][2],z=terrain[n];
+ const rows=fields.map(j=>{
+  let hits=block.filter(d=>d.sources[j]),suppliers=new Map();
+  for(const d of hits){
+   let [km,id,label,z]=d.sources[j],key=label+' ('+fmt(km)+' km, '+z+' m)';
+   suppliers.set(key,(suppliers.get(key)||0)+1)
+  }
+  return [false,fieldTitle[j],[...suppliers].map(([label,count])=>label+' · '+count).join('<br>')||'–',hits.length+' / '+block.length,block.length-hits.length,all.filter(d=>d.sources[j]).length+' / '+all.length]
+ });
+ html('breakdown',table(['Parameter','Station · Tage','Messtage der Reise','ERA5-Tage','Messtage im Suchfenster'],rows));
+ const used=fields.filter(j=>block.some(d=>d.sources[j]));
+ message('originText',used.length?'Messungen für '+used.map(j=>fieldTitle[j]).join(', ')+'. Fehlende Werte aus ERA5.':'Alle Werte für diese Reise stammen aus ERA5.');
+ const high=h>=1800||Number.isFinite(z)&&Math.abs(h-z)>=500;
+ const local=near[n].find(([km,id,label,alt])=>km<=3&&Math.abs(h-alt)<=150&&weather[id]),wind=[];
+ if(local)for(let y of series)for(let j=0;j<lengthDays;j++){
+  const t=y.first+(y.offset[i]+j)*ms,obs=dayAt(local[1],t)?.[3];
+  if(obs!=null)wind.push([obs,dayAt(n,t)[3]])
+ }
+ html('gridnote','<div class="'+(high?'notice':'hint')+'"><b>'+(refs[n]||n)+' · '+h+' m</b> · '+(Number.isFinite(z)?'ERA5-Rasterhöhe '+z+' m · Differenz '+(h-z>0?'+':'')+(h-z)+' m':'Keine Rasterhöhe verfügbar')+(high?'<p>Lokale Windverhältnisse können erheblich von ERA5 abweichen. Die Höhenkorrektur der Temperatur gilt nicht für Wind.</p>':'')+(wind.length?'<p>Ø Tagesmaximum Wind · '+local[2]+' '+value(avg(wind.map(a=>a[0])),3)+' · ERA5 '+value(avg(wind.map(a=>a[1])),3)+' · '+wind.length+' gemeinsame Tage</p>':high?'<p>Für diese Auswahl fehlen lokale Windmessungen im Cache (≤ 3 km und ≤ 150 m Höhendifferenz).</p>':'')+'</div>')
+}
+function stationMenu(){
+ const current=$('station').value;
+ const choices=near[n].slice().sort((a,b)=>a[0]+Math.abs(a[3]-places[n][2])/40-b[0]-Math.abs(b[3]-places[n][2])/40);
+ $('station').replaceChildren(...choices.map(([d,id,m,z])=>new Option(m+' · '+fmt(d)+' km · '+z+' m',id)));
+ if(choices.some(x=>x[1]===current)&&$('station').dataset.place===n)$('station').value=current;
+ $('station').dataset.place=n
+}
+function comparison(){
+ $('obsbody').hidden=!$('show').checked;
+ const id=$('station').value;
+ $('fetchStation').hidden=!id||available(id,years(k));
+ if(!id)return message('comparison','Keine Station im Umkreis von 30 km verzeichnet.');
+ const [d,,label,z]=near[n].find(a=>a[1]===id),pairs=[];
+ for(const y of series)for(let j=0;j<lengthDays;j++){
+  const t=y.first+(y.offset[i]+j)*ms;
+  pairs.push([dayAt(n,t),dayAt(id,t)])
+ }
+ const rows=[0,1,2,3,7].map(j=>{
+  const valid=pairs.filter(p=>p[1]?.[j]!=null);
+  return [false,names[j],valid.length+' / '+pairs.length,...[0,1].map(m=>valid.length?value(avg(valid.map(p=>p[m][j])),j):'–')]
+ });
+ for(const indices of [[0,1,2,3],[0,1]]){
+  const valid=pairs.filter(p=>indices.every(j=>p[1]?.[j]!=null));
+  rows.push([false,indices.length===4?'Alle Kriterien':'Temperatur & Niederschlag',valid.length+' / '+pairs.length,...[0,1].map(m=>valid.length?pct(avg(valid.map(p=>+(indices.length===4?good(p[m]):p[m][0]>=settings[0]&&p[m][0]<=settings[1]&&p[m][1]<=settings[2])))):'–')])
+ }
+ html('comparison','<p class="hint">'+week(i)+' · '+k+' Jahre · Station '+id+' · '+(z-places[n][2])+' m Höhenunterschied</p>'+(d>10||Math.abs(z-places[n][2])>250?'<p class="notice">Großer Abstand oder Höhenunterschied. Nur eingeschränkt vergleichbar.</p>':'')+'<div class="scroll">'+table(['Ø pro Tag','Vergleichstage','ERA5',label],rows)+'</div><p class="hint">Nur vollständige Tage auf beiden Seiten. Die manuelle Auswahl dient dem Vergleich. Neu geladene Messungen fließen bei ausreichender Abdeckung automatisch ein.</p>')
+}
+function targets(){
+ const ys=years(k);
+ const rows=Object.keys(places).map((m,index)=>{
+  const label='<button onclick="chooseIndex('+index+')">'+m+'</button>',h=places[m][2],height=h+' m'+(h>=1800||Math.abs(h-terrain[m])>=500?' ⚠':'');
+  if(!available(m,ys))return [false,label,height,'–','Daten fehlen','–','–','–'];
+  const yy=m===n?series:timeline(m,ys,true),best=byScore(yy),x=best[0],all=yy.flat(),count=sum(all.map(day=>[0,1,2,3].filter(j=>day.sources[j]).length));
+  return [m===n,label,height,count?fmt(100*count/(all.length*4))+' %':'ERA5',bestText(best),fmt(x.mean),pct(x.ok),pct(x.bad)]
+ });
+ html('targets',table(['Ort','Zielhöhe','Messanteil','Beste Anreise','Ø gut','≥ '+minGood+' gut','≤ '+maxBad+' gut'],rows))
+}
+function modelSetup(){
+ const key=$('model').value,models=key==='both'?['cerra','ecmwf_ifs']:[key];
+ const first={both:2017,ecmwf_ifs:2017,cerra:2002,icon_d2:2023}[key];
+ const last=models.includes('cerra')?(dateFor(dates.at(-1),2020)<=Date.UTC(2021,5,30)?2020:2019):endYear;
+ return {ys:years(last-first+1,last),models:['era5',...models]}
+}
+function modelView(){
+ const {ys,models}=modelSetup(),j=num('variable'),station=$('station').value;
+ const labels={era5:'ERA5',cerra:'CERRA',ecmwf_ifs:'ECMWF IFS',icon_d2:'ICON-D2'};
+ const ready=models.every(m=>available(keyFor(n,m),ys));
+ $('getModel').hidden=ready;
+ message('modelnote',n+' · '+ys[0]+'–'+ys.at(-1)+' · '+ys.length+' gemeinsame Startjahre. '+(models.includes('icon_d2')?'ICON-D2 ist ein Vorhersagearchiv. ':'')+'CERRA ist eine regionale Reanalyse, IFS eine historische Modellserie.');
+ if(!ready){message('modeltable','Für diesen Zeitraum sind weitere Archivdaten nötig.');return}
+ const pairs=[];
+ for(const y of ys)for(let t=dateFor(dates[0],y);t<=dateFor(dates.at(-1),y);t+=ms){
+  const x=dayAt(station,t)?.[j];
+  if(x!=null)pairs.push([t,x])
+ }
+ const rows=models.map(m=>{
+  const id=keyFor(n,m),yy=timeline(id,ys),best=byScore(yy);
+  return [false,labels[m],bestText(best),fmt(best[0].mean,2),value(avg(yy.flat().map(d=>d[j])),j),pairs.length?value(avg(pairs.map(([t,v])=>Math.abs(dayAt(id,t)[j]-v))),j):'–']
+ });
+ const complete=ys.filter(y=>{
+  for(let t=dateFor(dates[0],y);t<=dateFor(dates.at(-1),y);t+=ms)if(![0,1,2,3].every(q=>dayAt(station,t)?.[q]!=null))return false;
+  return true
+ });
+ html('modeltable',table(['Quelle','Beste Anreise','Ø passende Tage','Ø '+names[j],'Ø abs. Fehler'],rows)+'<p class="hint">'+(pairs.length?'Referenz '+$('station').selectedOptions[0].textContent+' · '+pairs.length+' Messtage.':'Keine vollständigen Vergleichstage für diese Messgröße.')+'</p>'+(complete.length?'<h3>Gemeinsame vollständige Messjahre · '+complete.join(', ')+'</h3>'+table(['Quelle','Beste Anreise','Ø passend'],[station,...models].map((m,l)=>{const a=byScore(timeline(l?keyFor(n,m):station,complete));return [false,l?labels[m]:'Station',bestText(a),fmt(a[0].mean,2)]})):'' ))
+}
+
+let asof;
+const fail=e=>e.message;
+const keyFor=(name,model)=>model==='era5'?name:model+'|'+name;
+const favKey='franzi:favorites';
+let favorites=new Set();
+try{favorites=new Set(JSON.parse(localStorage.getItem(favKey)||'[]'))}catch{}
+function stars(){
+ for(const option of $('place').options)option.textContent=(favorites.has(option.value)?'★ ':'')+option.value;
+ const on=favorites.has($('place').value);
+ $('fav').textContent=on?'★ Favorit':'☆ Merken';
+ $('fav').setAttribute('aria-pressed',String(on))
+}
+$('fav').onclick=()=>{
+ const id=$('place').value;
+ if(favorites.has(id))favorites.delete(id);else favorites.add(id);
+ stars();
+ try{localStorage.setItem(favKey,JSON.stringify([...favorites]))}catch{message('feedback','Favoriten nur für diese Sitzung verfügbar.')}
+};
+async function initialize(){
+ const response=await fetch('./weather.bin');
+ if(!response.ok)throw Error('Wetterarchiv fehlt');
+ const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
+ ({places,near,terrain,weather,asof}=await new Response(stream).json());
+ message('stamp','Archiv bis '+asof+' · Version 2026-12-25-77bd3613');
+}
+async function install(){
+ if(!navigator.serviceWorker)return;
+ let controlled=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(controlled)location.reload();
+  controlled=true
+ });
+ const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+ const check=()=>reg.update().catch(()=>{});
+ addEventListener('online',check);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+ await navigator.serviceWorker.ready;
+ message('offline','✓ Offline bereit')
+}
+install().catch(()=>message('offline','Offline-Speicherung prüfen'));
+
+function chooseIndex(index){$('place').selectedIndex=index;refresh();window.scrollTo(0,0)}
+function progress(id,token,text){
+ return (done,total)=>{if(token===epoch)message(id,text+' · '+done+' / '+total)}
+}
+async function refresh(reset=true,count=k){
+ const token=++epoch;
+ $('retry').hidden=true;$('analysis').hidden=true;
+ message('metstatus','');message('modelstatus','');message('feedback','');
+ try{
+  stars();markRange();prepare();
+  if(reset){sortBy=1;dir=-1;expandRows=false}
+  html('periods',periods.map(y=>'<button class="'+(k===y?'on':'')+'" onclick="k='+y+';refresh()">'+y+' Jahre</button>').join(''));
+  message('rules','Wandertag · '+settings[0]+' bis '+settings[1]+' °C · ≤ '+settings[2]+' mm · ≥ '+settings[3]+' h Sonne · ≤ '+settings[4]+' km/h');
+  if(!available(n,years(count))){
+   message('feedback','Im Export fehlen Daten für diese Auswahl. Bitte kürzeren Rückblick oder anderes Zeitfenster wählen.');return
+  }
+  if(token!==epoch)return;
+  message('feedback',seriesText());
+  calculate(reset);stationMenu();$('analysis').hidden=false;draw();targets();modelView();
+ }catch(e){
+  if(token!==epoch)return;
+  console.error(e);message('feedback',e instanceof TypeError?fail(e):e.message);
+  $('retry').hidden=false
+ }
+}
+function seriesText(){
+ return 'Vergleichsjahre '+(endYear-k+1)+'–'+endYear+' · '+candidates().length+' mögliche Anreisen · '+'ERA5-Archiv bis '+asof
+}
+function extended(){refresh(false,25)}
+const seasons={summer:['2027-06-01','2027-09-30'],autumn:['2027-09-01','2027-11-15'],holidays:['2027-07-15','2027-09-15']};
+function markRange(){
+ for(let [id,[a,b]] of Object.entries(seasons)){
+  const active=$('from').value===a&&$('until').value===b;
+  $(id).classList.toggle('on',active);$(id).setAttribute('aria-pressed',active);$(id).title=de(stamp(a))+' – '+de(stamp(b))
+ }
+}
+function setRange(a,b,mode=$('mode').value){
+ $('from').value=a;$('until').value=b;setMode(mode);refresh()
+}
+function switchView(view){
+ for(let tab of document.querySelectorAll('#views button')){
+  let active=tab.dataset.view===view;
+  $(tab.dataset.view).hidden=!active;tab.classList.toggle('on',active);tab.setAttribute('aria-pressed',active)
+ }
+}
+function placeMenu(){
+ $('place').replaceChildren(...Object.keys(places).map(x=>new Option(x,x)));
+ $('place').value=n
+}
+function initControls(){
+ placeMenu();
+ html('criteria',params.map(([id,label,v,min,max])=>'<label>'+label+'<input id="'+id+'" type="number" step="0.5" min="'+min+'" max="'+max+'" required value="'+v+'"></label>').join('')+'<button id="reset">Zurücksetzen</button>');
+ html('toggles',fields.map(j=>'<label><input id="use'+j+'" type="checkbox" '+(j===0?'':'checked')+'> '+fieldTitle[j]+'</label>').join(''));
+ $('mode').innerHTML=$('filter').innerHTML;
+ for(let id of ['hm','sm']){html(id,options(names));$(id).value='8'}
+ $('hm').onchange=heat;$('sm').onchange=stability;
+ for(const id of ['mode','filter','sfilter'])$(id).onchange=()=>{setMode($(id).value);refresh()};
+ $('duration').onchange=()=>{if(num('duration')===1)setMode('all');refresh()};
+ for(const id of ['from','until']){
+  $(id).oninput=()=>{refresh()};
+ }
+ for(const [id,pair] of Object.entries(seasons))$(id).onclick=()=>setRange(...pair);
+ for(let tab of document.querySelectorAll('#views button'))tab.onclick=()=>switchView(tab.dataset.view);
+ switchView('history');
+ document.querySelectorAll('a[href="#obs"]').forEach(a=>a.onclick=()=>switchView('obs'));
+ for(let id of ['moreHistory','moreStable'])$(id).onclick=()=>{expandRows=!expandRows;historyTable();stability()};
+ $('selected').onchange=()=>selectWeek(num('selected'));
+ $('retry').onclick=()=>refresh();
+ $('place').onchange=()=>refresh();
+ $('reset').onclick=()=>{params.forEach(([p,,v])=>$(p).value=v);refresh()};
+ for(const [id] of params)$(id).onchange=()=>refresh();
+ for(const id of ['autoData',...fields.map(j=>'use'+j)])$(id).onchange=()=>{
+  for(const j of fields)$('use'+j).disabled=!$('autoData').checked;
+  refresh(false)
+ };
+ $('station').onchange=()=>{message('metstatus','');comparison();modelView()};
+ $('show').onchange=comparison;
+ $('variable').onchange=$('model').onchange=()=>{message('modelstatus','');modelView()};
+
+}
+(async()=>{
+ try{
+  message('feedback','Tagesdaten werden geöffnet …');
+  await initialize();initControls();stars();await refresh()
+ }catch(e){console.error(e);message('feedback','Öffnen fehlgeschlagen. Bitte online neu öffnen und einen aktuellen Browser verwenden.')}
+})();
+
+</script></body></html>
+
