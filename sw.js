@@ -1,6 +1,6 @@
 const prefix='franzi:'+self.registration.scope+':';
-const files={"weather.bin":"e7df3158ce9f1a6408d69b9ad4adcdda615954a809aff9172b5281e3735c1b1a","180.png":"203e0cd4ae9486a1032494506209b2e61b2c337bb9fa964927c82d510e3dd608","192.png":"9a7ab04a4decb85554ea08806c6b94897c75ca24a657e8a93365238f32e74acd","512.png":"fa525f03bf7e3764a4a3aa108d902baba4b141a742378344bde54f72ec2d8868","manifest.webmanifest":"7481f1a61aa95be032dd2a5a45a5c7d117f90c337daaee76fd969c9d15eb388d","index.html":"db530a3887c3e742b5b0f37158e0ffe7ac91dcd4bb7b4e8f64a7fb7c12021178"};
-const version=prefix+'2026-12-27-1c181eac';
+const files={"weather.bin":"e83334ff09ffbe505d5a574c738df3151f632f2697cefa1632fce2f52e4f2092","180.png":"203e0cd4ae9486a1032494506209b2e61b2c337bb9fa964927c82d510e3dd608","192.png":"9a7ab04a4decb85554ea08806c6b94897c75ca24a657e8a93365238f32e74acd","512.png":"fa525f03bf7e3764a4a3aa108d902baba4b141a742378344bde54f72ec2d8868","manifest.webmanifest":"7481f1a61aa95be032dd2a5a45a5c7d117f90c337daaee76fd969c9d15eb388d","index.html":"4158650cb01de4e06907e989d5c39ade87844782914e8fa2733484cf751bca95"};
+const version=prefix+'2026-12-27-9febda88';
 const base=self.registration.scope;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version);

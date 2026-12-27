@@ -16,6 +16,15 @@ nav{padding-block:14px}nav b{font-size:23px}nav span{font-size:14px;color:#57726
 #moreHistory,#moreStable{margin-top:14px;font-size:13px}#weeks .hint{font-size:12px}
 #planner #feedback{font-size:13px;font-weight:400}#overview .stats{margin-block:12px}
 @media(max-width:720px){nav span{font-size:12px}#planner details{display:block}#views button{font-size:12px}#planner .row.gap{gap:12px}#chart button span{font-size:10px}}
+
+#criteria .rulegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;margin-bottom:12px}
+#criteria .extra{display:flex;align-items:center;gap:10px;background:#f2f6f1;border-radius:10px;padding:10px}
+#criteria .extra>div{flex:1;min-width:0}
+#criteria .extra label{cursor:pointer}
+#criteria input[type=number]{width:100%;margin-top:5px}
+#criteria input[type=checkbox]{width:20px;height:20px;accent-color:#145f51}
+#criteria input:disabled{opacity:.55}
+#windInfo{margin:12px 0;line-height:1.55}
 #getModel,#fetchStation{display:none!important}
 #state{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:12px;color:#245747;margin:0 0 12px;gap:4px}
 #fav[aria-pressed=true]{background:#105748;color:white}
@@ -33,9 +42,9 @@ main{padding:10px}section{padding:12px}#station,#selected{width:100%}#chart butt
 <label>Anreisetage<select id="mode"><option value="1">Montags · KW</option><option value="all">Jeden Tag</option><option value="6">Samstags</option><option value="0">Sonntags</option></select></label></div>
 <div class="row gap"><div><small>Zeitraum direkt wählen</small><div class="tabs" id="seasons"><button id="summer">Sommer</button><button id="autumn">Herbst</button><button id="holidays">Sommerferien</button></div></div><div><small>Rückblick</small><div id="periods" class="tabs"></div></div></div>
 <div id="cacheInfo"></div><div id="feedback" role="status"></div><button id="retry" hidden>Erneut versuchen</button>
-<details><summary>Messstationen und Datenquellen</summary><div class="priority"><label><input id="autoData" type="checkbox" checked> Stationsmessungen bevorzugen</label><div class="tabs" id="toggles"></div><p class="hint">Nur vollständige Tage aus geeigneten Stationen. Ohne passende Messung verwendet die App ERA5.</p></div></details><details><summary id="rules"></summary><div id="criteria" class="tabs"></div><p class="hint">Alle vier Kriterien müssen erfüllt sein. Temperatur als Mittel, Niederschlag und Sonne als Summe, Wind als höchster Stundenwert. Die Böen sind separat abrufbar.</p></details></section>
+<details><summary>Messstationen und Datenquellen</summary><div class="priority"><label><input id="autoData" type="checkbox" checked> Stationsmessungen bevorzugen</label><div class="tabs" id="toggles"></div><p class="hint">Nur vollständige Tage aus geeigneten Stationen. Ohne passende Messung verwendet die App ERA5.</p></div></details><details><summary id="rules"></summary><div id="criteria"></div><p class="hint">Alle aktiven Kriterien müssen erfüllt sein. Temperatur als Mittel, Niederschlag und Sonne als Summe, Wind und Böen als Maximum. Trocken bedeutet unter 0,5 mm/h in jeder aufeinanderfolgenden Stunde. Fehlen aktive Werte, entfällt der Starttermin im Ranking.</p></details></section>
 <div id="analysis" hidden><section id="overview"><div class="row"><h2 id="hero"></h2><span class="pill" id="range"></span></div><p id="winners" class="hint"></p><div id="gridnote"></div><div class="row gap"><label>Reise auswählen<select id="selected"></select></label><small id="spanInfo"></small></div><div class="scroll"><div id="chart" class="bar"></div></div><small>Passende Tage pro Reise · Dunkelgrün markiert die Auswahl, Gold weitere Bestwerte.</small>
-<div class="stats" id="stats"></div><details><summary>Risiko und Datenquellen im Detail</summary><div id="risk"></div><p id="originText" class="hint"></p><details><summary>Herkunft der Werte für diese Reise</summary><div id="breakdown" class="scroll"></div><p class="hint">Pro Messgröße und Monat muss eine Station an mindestens 90 % der Kalendertage alle neun Stundenwerte liefern. Die App wählt eine Station je Größe und Monat nach Entfernung und Höhendifferenz. Maximal 10 km und 250 Höhenmeter, ab 1.800 m maximal 3 km und 150 Höhenmeter. Die Reihen können über die Jahre unterschiedliche Stationen und Modellanteile enthalten. </p></details><div id="deltaText" class="priority"></div></details><details><summary>Einzelne Reisejahre</summary><div class="scroll" id="annual"></div></details></section>
+<div class="stats" id="stats"></div><div id="windInfo" class="hint"></div><details><summary>Risiko und Datenquellen im Detail</summary><div id="risk"></div><p id="originText" class="hint"></p><details><summary>Herkunft der Werte für diese Reise</summary><div id="breakdown" class="scroll"></div><p class="hint">Pro Messgröße und Monat muss eine Station an mindestens 90 % der Kalendertage alle 9 Stundenwerte liefern. Die App wählt eine Station je Größe und Monat nach Entfernung und Höhendifferenz. Maximal 10 km und 250 Höhenmeter, ab 1800 m maximal 3 km und 150 Höhenmeter. Die Reihen können über die Jahre unterschiedliche Stationen und Modellanteile enthalten. </p></details><div id="deltaText" class="priority"></div></details><details><summary>Einzelne Reisejahre</summary><div class="scroll" id="annual"></div></details></section>
 <div class="tabs" id="views"><button data-view="history">Historische Auswertung</button><button data-view="stable">Stabilität</button><button data-view="map">Heatmap</button><button data-view="all">Orte</button><button data-view="obs">Messstationen</button><button data-view="models">Modelle</button></div>
 <section id="history"><div class="row"><h2>Historische Auswertung</h2><select hidden id="filter" aria-label="Wochen filtern"><option value="1" selected>Montags · KW</option><option value="all">Jeden Tag</option><option value="6">Samstags</option><option value="0">Sonntags</option></select></div><p class="hint">Nach passenden Tagen sortiert. Wähle eine Zeile für die Details.</p><div id="weeks" class="scroll"></div><button id="moreHistory"></button></section>
 <section id="map"><div class="row"><h2>Heatmap nach Jahren</h2><select class="metric" id="hm" aria-label="Heatmap-Messgröße"></select></div><div class="tabs gap" id="months"></div><div id="legend" class="legend"></div><div class="scroll"><div id="cells" class="heat"></div></div><div id="readout"></div><p class="hint" id="maphint"></p></section>
@@ -45,31 +54,43 @@ main{padding:10px}section{padding:12px}#station,#selected{width:100%}#chart butt
 <p id="modelstatus" role="status"></p><div class="scroll" id="modeltable"></div>
 <p class="hint">Verglichen werden unveränderte Modelle in ihren gemeinsamen Jahren. Für Spitzenwerte gelten deine Kriterien. Messfehler werden nur an identischen, vollständigen Tagen berechnet. </p></section>
 <section id="obs"><div class="row"><h2>Messstation im Vergleich</h2><label><input id="show" type="checkbox" checked style="display:inline;width:auto"> Anzeigen</label></div><div id="obsbody"><select id="station" aria-label="Messstation"></select><button id="fetchStation" hidden>Messdaten abrufen</button><p class="hint" id="metstatus" role="status"></p><div id="comparison"></div></div></section>
-<section id="all"><h2>Alle Ziele</h2><p class="hint">Messanteil = Anteil der vier Bewertungskriterien mit Messung über alle betrachteten Tage im Suchzeitraum. ⚠ Gipfel oder deutliche Höhendifferenz zum Raster. Jeweils der beste Zeitraum nach deinen Kriterien. Bei Gleichstand beziehen sich die Kennzahlen auf den ersten Starttermin.</p><div id="targets" class="scroll"></div></section>
-</div><footer><p>Bearbeitete Wetterdaten von <a href="https://open-meteo.com/">Open-Meteo</a> und <a href="https://meteostat.net/">Meteostat</a> mit <a href="https://meteostat.net/providers">Datenlieferanten</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Stundenwerte gefiltert, kombiniert und zu Tageswerten aggregiert.</p><b>Rückblick, keine Vorhersage.</b> Ortswerte können deutlich von den Bedingungen einer Tour abweichen. Diese Auswertung beurteilt weder Wegzustand noch Gewittergefahr. Überlappende Reisezeiträume sind statistisch abhängig.<details><summary>Datenbasis und Berechnung</summary><p>Die Hauptansicht, Heatmaps, Stabilität und Risiken verwenden je nach Einstellung Messungen und ERA5 über <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a> mit vorgegebener Zielhöhe. Enthält bearbeitete Copernicus Climate Change Service Informationen. Die Darstellung basiert auf den neun Stundenwerten mit Endzeiten 09–17 Uhr Ortszeit. Trocken bedeutet 0 mm im Stundenwert. Sonnenschein wird in Stunden angezeigt. Prozentwerte sind historische Häufigkeiten, keine Wahrscheinlichkeitsprognosen.</p><p><a href="https://dev.meteostat.net/data/timeseries/hourly">Meteostat</a> liefert den Stationskatalog und Messreihen verschiedener Wetterdienste. Modellbasierte Ersatzwerte werden ausgefiltert. Das Auswahlmenü enthält bis zu fünf nahe Stationen aus dem geprüften Katalog. Entfernungen sind Luftlinien-Näherungen. Der Vergleich nutzt ausschließlich Tage mit neun vorhandenen Werten je Größe. Eine Station kann in einem anderen Tal liegen.</p><p>⚠ kennzeichnet Zielhöhen ab 1.800 m oder eine Differenz zur mittleren ERA5-Rasterhöhe ab 500 m in beide Richtungen. Diese Grenzen sind selbst gewählte Hinweise und keine Sicherheitsgrenzen. Die Rasterhöhe ist keine Stationshöhe.  Es zählen nur vollständige Suchzeiträume. Historische Reisen beginnen am selben Monatstag und dauern die gewählte Anzahl aufeinanderfolgender Kalendertage, auch im Schaltjahr. Der 29. Februar wird nicht als Starttag verglichen.</p><p>Planungsjahr 2027 · Für Winterreisen kann der letzte Reisetag in 2028 liegen.</p></details></footer></main>
+<section id="all"><h2>Alle Ziele</h2><p class="hint">Messanteil = Anteil der aktiven Kriterien mit Messung über alle betrachteten Tage im Suchzeitraum. ⚠ Gipfel oder deutliche Höhendifferenz zum Raster. Jeweils der beste Zeitraum nach deinen Kriterien. Bei Gleichstand beziehen sich die Kennzahlen auf den ersten Starttermin.</p><div id="targets" class="scroll"></div></section>
+</div><footer><p>Bearbeitete Wetterdaten von <a href="https://open-meteo.com/">Open-Meteo</a> und <a href="https://meteostat.net/">Meteostat</a> mit <a href="https://meteostat.net/providers">Datenlieferanten</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Stundenwerte gefiltert, kombiniert und zu Tageswerten aggregiert.</p><b>Rückblick, keine Vorhersage.</b> Ortswerte können deutlich von den Bedingungen einer Tour abweichen. Diese Auswertung beurteilt weder Wegzustand noch Gewittergefahr. Überlappende Reisezeiträume sind statistisch abhängig.<details><summary>Datenbasis und Berechnung</summary><p>Die Hauptansicht, Heatmaps, Stabilität und Risiken verwenden je nach Einstellung Messungen und ERA5 über <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a> mit vorgegebener Zielhöhe. Enthält bearbeitete Copernicus Climate Change Service Informationen. Die Darstellung basiert auf den 9 Stundenwerten mit Endzeiten 09–17 Uhr Ortszeit. Eine Niederschlagsstunde zählt ab 0,5 mm. Die längste Trockenphase umfasst aufeinanderfolgende Stunden unter 0,5 mm. Leichter Niederschlag zählt weiterhin zur Gesamtsumme und damit zur Wanderbewertung. Sonnenschein wird in Stunden angezeigt. Prozentwerte sind historische Häufigkeiten, keine Wahrscheinlichkeitsprognosen.</p><p><a href="https://dev.meteostat.net/data/timeseries/hourly">Meteostat</a> liefert den Stationskatalog und Messreihen verschiedener Wetterdienste. Modellbasierte Ersatzwerte werden ausgefiltert. Das Auswahlmenü enthält bis zu fünf nahe Stationen aus dem geprüften Katalog. Entfernungen sind Luftlinien-Näherungen. Der Vergleich nutzt ausschließlich Tage mit 9 vorhandenen Werten je Größe. Eine Station kann in einem anderen Tal liegen.</p><p>⚠ kennzeichnet Zielhöhen ab 1800 m oder eine Differenz zur mittleren ERA5-Rasterhöhe ab 500 m in beide Richtungen. Diese Grenzen sind selbst gewählte Hinweise und keine Sicherheitsgrenzen. Die Rasterhöhe ist keine Stationshöhe.  Es zählen nur vollständige Suchzeiträume. Historische Reisen beginnen am selben Monatstag und dauern die gewählte Anzahl aufeinanderfolgender Kalendertage, auch im Schaltjahr. Der 29. Februar wird nicht als Starttag verglichen.</p><p>Planungsjahr 2027 · Für Winterreisen kann der letzte Reisetag in 2028 liegen.</p></details></footer></main>
 <script>
 
 const $=id=>document.getElementById(id),html=(id,s)=>$(id).innerHTML=s;
 const periods=[5,10,15,20,25],sum=a=>a.reduce((s,v)=>s+v,0),avg=a=>sum(a)/a.length;
-const fmt=(x,k=1)=>x==null?'–':x.toFixed(k).replace('.',','),pct=x=>fmt(x*100,0)+' %',num=id=>+$(id).value;
+const fmt=(x,k=1)=>x==null?'–':x.toFixed(k).replace('.',','),pct=x=>x==null?"–":fmt(x*100,0)+' %',num=id=>+$(id).value;
 const options=a=>a.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');
 const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([on,...cells])=>'<tr class="'+(on?'mark':'')+'">'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 const button=i=>'<button onclick="selectWeek('+i+')">'+week(i)+'</button>';
-const params=[['lo','Mind. °C',8,-40,45],['hi','Max. °C',26,-40,50],['rain','Niederschlag bis mm',1,0,500],['sun','Sonne ab h',3,0,9],['wind','Wind bis km/h',30,0,300]];
-const names=['Temperaturmittel','Niederschlag','Sonnenstunden','Windmaximum','Höchsttemperatur','Niederschlagsstunden','Längste Trockenphase','Stärkste Böe','Wanderqualität','Schlechtwetterrisiko'];
+const params=[['lo','Mind. °C',8,-40,45],['hi','Max. °C',26,-40,50],['rain','Niederschlag bis mm',1,0,500],['sun','Sonne ab h',3,0,9],['wind','Wind bis km/h',30,0,300],['gust','Böen bis km/h',50,0,400],['dry','Trocken am Stück ab h',4,1,9]];
+const names=['Temperaturmittel','Niederschlag','Sonnenstunden','Windmaximum','Höchsttemperatur','Niederschlagsstunden (≥ 0,5 mm)','Längste Trockenphase (unter 0,5 mm/h)','Stärkste Böe','Wanderqualität','Schlechtwetterrisiko'];
 const units=[' °C',' mm',' h',' km/h',' °C',' h',' h',' km/h','',''];
 const greens=['#ebc4ac','#f3e2be','#d5e6bf','#92c5a7','#50a383'],blues=['#eef4f6','#d2e7fb','#aacfed','#83aedc','#6591cb'],warm=['#b5d5ef','#d6e5e6','#f4e3b5','#f8c283','#ea9474'];
 const scales=[[5,12,18,24],[.1,1.01,5,15],[1,3,5,7],[10,20,30,50],[8,15,20,27],[1,3,5,7],[2,4,6,8],[15,30,45,60]];
 
-function good(d){let [lo,hi,rain,sun,wind]=settings;return d[0]>=lo&&d[0]<=hi&&d[1]<=rain&&d[2]>=sun&&d[3]<=wind}
-function stats(ys,start){
- const weeks=ys.map(y=>y.slice(y.offset[start],y.offset[start]+lengthDays)),counts=weeks.map(w=>w.filter(good).length),days=weeks.flat(),sorted=counts.slice().sort((a,b)=>a-b);
- const runs=weeks.map(w=>{let run=0;return w.some(d=>{run=good(d)?0:run+1;return run>=3})});
- return {start,counts,runs,med:(sorted[Math.floor((ys.length-1)/2)]+sorted[Math.floor(ys.length/2)])/2,worst:sorted[0],mean:avg(counts),ok:avg(counts.map(x=>+(x>=minGood))),bad:avg(counts.map(x=>+(x<=maxBad))),three:avg(runs.map(Number)),wet:days.filter(d=>d[1]>settings[2]).length/ys.length,m:units.slice(0,8).map((_,j)=>avg(days.map(d=>d[j])))}
+function activeFields(){
+ return [0,1,2,...[3,7,6].filter((_,j)=>settings[j+4]!=null)]
 }
-function tops(a){return a.filter(x=>x.mean===Math.max(...a.map(v=>v.mean)))}
-function metric(x,j){return j===8?x.ok*100:j===9?x.bad*100:x.m[j]}
-const value=(v,j)=>fmt(v,j>=8?0:1)+(j>=8?' %':units[j]);
+function good(d){
+ const [lo,hi,rain,sun,wind,gust,dry]=settings;
+ if(!Number.isFinite(d[0])||!Number.isFinite(d[1])||!Number.isFinite(d[2])||
+    (wind!=null&&!Number.isFinite(d[3]))||(gust!=null&&!Number.isFinite(d[7]))||
+    (dry!=null&&!Number.isFinite(d[6])))return null;
+ return d[0]>=lo&&d[0]<=hi&&d[1]<=rain&&d[2]>=sun&&
+    (wind==null||d[3]<=wind)&&(gust==null||d[7]<=gust)&&(dry==null||d[6]>=dry)
+}
+function stats(ys,start){
+ const weeks=ys.map(y=>y.slice(y.offset[start],y.offset[start]+lengthDays)),flags=weeks.map(w=>w.map(good)),counts=flags.map(w=>w.includes(null)?null:w.filter(Boolean).length),days=weeks.flat(),sorted=counts.slice().sort((a,b)=>a-b);
+ const runs=flags.map(w=>{let run=0;return w.some(pass=>{run=pass?0:run+1;return run>=3})});
+ const result={start,counts,runs,med:(sorted[Math.floor((ys.length-1)/2)]+sorted[Math.floor(ys.length/2)])/2,worst:sorted[0],mean:avg(counts),ok:avg(counts.map(x=>+(x>=minGood))),bad:avg(counts.map(x=>+(x<=maxBad))),three:avg(runs.map(Number)),wet:days.filter(d=>d[1]>settings[2]).length/ys.length,m:units.slice(0,8).map((_,j)=>days.every(d=>Number.isFinite(d[j]))?avg(days.map(d=>d[j])):null)}
+ if(counts.includes(null))Object.assign(result,{mean:null,med:null,worst:null,ok:null,bad:null,three:null});
+ return result
+}
+function tops(a){const max=Math.max(...a.map(v=>v.mean??-1));return a.filter(x=>x.mean===max)}
+function metric(x,j){if(j>=8&&x.mean==null)return null;return j===8?x.ok*100:j===9?x.bad*100:x.m[j]}
+const value=(v,j)=>v==null?'–':fmt(v,j>=8?0:1)+(j>=8?' %':units[j]);
 
 const safe=s=>String(s).replace(/[^\p{L}\p{M}\d .,'’()\-\/]/gu,'').trim().slice(0,90);
 function message(id,s){$(id).textContent=s}
@@ -104,8 +125,8 @@ const available=(id,ys)=>ys.every(y=>{
 function prepare(){
  n=$('place').value; lengthDays=num('duration');
  minGood=Math.ceil(lengthDays*5/7);maxBad=Math.floor(lengthDays*2/7);
- settings=params.map(([id])=>num(id));
- if(params.some(([id])=>!$(id).checkValidity()||!$(id).value)||settings[0]>settings[1])throw Error('Bitte die Grenzen für Wandertage prüfen.');
+ settings=params.map(([id])=>$(id).disabled?null:num(id));
+ if(params.some(([id])=>!$(id).disabled&&(!$(id).checkValidity()||!$(id).value))||settings[0]>settings[1])throw Error('Bitte die Grenzen für Wandertage prüfen.');
  let start=stamp($('from').value),last=stamp($('until').value);
  if(!$('from').checkValidity()||!$('until').checkValidity()||!Number.isFinite(start+last)||last<start+(lengthDays-1)*ms||last-start>=365*ms)throw Error('Wähle mindestens '+lengthDays+' und höchstens 365 Tage. Beginne 2027 und wähle für den Jahreswechsel ein Ende in 2028.');
  dates=Array.from({length:(last-start)/ms+1},(_,a)=>start+a*ms);
@@ -121,7 +142,7 @@ function candidates(){
 }
 function shown(){return candidates()}
 function rankedStarts(){
- return candidates().sort((a,b)=>r[b].mean-r[a].mean||r[b].ok-r[a].ok||r[a].bad-r[b].bad||a-b)
+ return candidates().sort((a,b)=>(r[b].mean??-1)-(r[a].mean??-1)||r[b].ok-r[a].ok||r[a].bad-r[b].bad||a-b)
 }
 function shortList(list,id){
  const btn=$(id);btn.hidden=list.length<=5;btn.textContent=expandRows?'Nur fünf anzeigen':'Alle '+list.length+' Starttermine im Zeitraum anzeigen';
@@ -138,11 +159,11 @@ function monthFor(place,key,mixed){
  const result=raw.map(row=>{let day=row.slice();day.sources={};return day});
  if($('autoData').checked)for(const field of fields){
   if(!$('use'+field).checked)continue;
-  const ok=day=>day&&linked[field].every(j=>Number.isFinite(day[j]));
+  const ok=day=>day&&Number.isFinite(day[field])&&(field!==0||Number.isFinite(day[4]));
   let possible=valid.map(st=>{
    const values=weather[st[1]][key];
    return {st,values,count:values.filter(ok).length,rank:st[0]+Math.abs(st[3]-h)/40}
-  }).filter(x=>x.count>=new Date(endOfMonth(key)).getUTCDate()*.9).sort((a,b)=>a.rank-b.rank||b.count-a.count);
+  }).filter(x=>x.count>=new Date(endOfMonth(key)).getUTCDate()*0.9).sort((a,b)=>a.rank-b.rank||b.count-a.count);
   if(!possible.length)continue;
   const {st,values}=possible[0];
   values.forEach((v,a)=>{
@@ -170,14 +191,14 @@ function timeline(id,ys,mixed=false){
 const trip=(year,a)=>year.slice(year.offset[a],year.offset[a]+lengthDays);
 const dayAt=(id,time)=>weather[id]?.[iso(time).slice(0,7)]?.[new Date(time).getUTCDate()-1];
 const byScore=ys=>tops(candidates().map(a=>stats(ys,a)));
-const bestText=best=>best.length===candidates().length&&best.length>1?'Alle gleichauf':best.slice(0,3).map(x=>week(x.start)).join(', ')+(best.length>3?' + '+(best.length-3)+' weitere':'');
+const bestText=best=>!best.length?"Daten fehlen":best.length===candidates().length&&best.length>1?'Alle gleichauf':best.slice(0,3).map(x=>week(x.start)).join(', ')+(best.length>3?' + '+(best.length-3)+' weitere':'');
 function calculate(reset){
  cache.clear();
  const count=periods.filter(p=>available(n,years(p))).at(-1);
  full=timeline(n,years(count),true);series=full.slice(-k);
  rankings=periods.map(p=>p<=count?Object.fromEntries(startDays.map(a=>[a,stats(full.slice(-p),a)])):null);
  r=rankings[periods.indexOf(k)];
- if(reset||!shown().includes(i))i=byScore(series)[0].start;
+ if(reset||!shown().includes(i))i=byScore(series)[0]?.start??candidates()[0];
  selectedMonth=iso(dates[i]).slice(0,7);
 }
 
@@ -191,10 +212,11 @@ function draw(){
  const best=byScore(series),x=r[i],raw=byScore(timeline(n,years(k)));
  html('hero',n+' · '+week(i));message('range',series[0].year+'–'+endYear+' · '+k+' Jahre');
  const win=best.map(b=>b.start),list=shown();
- message('winners','Beste Anreise · '+bestText(best)+' mit Ø '+fmt(best[0].mean,2)+' von '+lengthDays+' passenden Tagen.');
+ const gaps=list.filter(a=>r[a].mean==null).length;
+ message('winners',best.length?'Beste Anreise · '+bestText(best)+' mit Ø '+fmt(best[0].mean,2)+' von '+lengthDays+' passenden Tagen.'+(gaps?' '+gaps+' Starttermine ohne vollständige Daten.':''):'Keine vollständige Bewertung möglich. Rückblick verkürzen oder optionale Kriterien prüfen.');
  $('selected').replaceChildren(...list.map(a=>new Option(week(a),a)));$('selected').value=i;
  const scope=de(dates[0])+' bis '+de(dates.at(-1));
- message('spanInfo',scope+' · '+list.length+' Starttermine · 8–17 Uhr');
+ message('spanInfo',scope+' · '+list.length+' Starttermine · 09–17 Uhr');
  for(const id of ['history','stable','map','all','models','obs']){
    const head=$(id).querySelector('h2');
    head.dataset.title??=head.textContent;head.textContent=head.dataset.title+' · '+scope
@@ -203,23 +225,30 @@ function draw(){
  $('chart').style.minWidth=Math.max(250,list.length*(monthly?4:26))+'px';
  $('chart').classList.toggle('compact',monthly);
  html('chart',list.map((a,j)=>{
-  let text=week(a)+' · '+fmt(r[a].mean,2)+' passende Tage',newMonth=j===0||de(dates[a]).slice(3)!==de(dates[list[j-1]]).slice(3);
+  let text=week(a)+' · '+(r[a].mean==null?'Daten fehlen':fmt(r[a].mean,2)+' passende Tage'),newMonth=j===0||de(dates[a]).slice(3)!==de(dates[list[j-1]]).slice(3);
   return '<button aria-label="'+text+'" title="'+text+'" onclick="selectWeek('+a+')" class="'+(a===i?'on':win.includes(a)?'best':'')+'" style="height:'+(18+82*r[a].mean/lengthDays)+'%">'+(monthly?'':list.length>20?new Date(dates[a]).getUTCDate():de(dates[a]))+(newMonth?'<span>'+monthNames[new Date(dates[a]).getUTCMonth()].slice(0,3)+'</span>':'')+'</button>'
  }).join(''));
  const scroller=$('chart').parentElement,active=$('chart').querySelector('.on');
  if(active)scroller.scrollLeft=active.offsetLeft-scroller.clientWidth/2;
  const card=(v,s)=>'<div><b>'+v+'</b><span>'+s+'</span></div>';
- html('stats',card(fmt(x.mean)+' / '+lengthDays,'Ø passende Tage')+card(Math.round(x.ok*k)+' von '+k,'Jahre mit ≥ '+minGood+' passend')+card(pct(x.bad),'Höchstens '+maxBad+' passend')+(lengthDays>1?card(pct(x.three),'3+ ungeeignete Tage in Folge'):card(value(x.m[2],2),'Ø Sonnenschein')));
- html('risk','Median <b>'+fmt(x.med)+'</b> · Niedrigster Wert <b>'+x.worst+' / '+lengthDays+'</b> ('+x.counts.flatMap((v,l)=>v===x.worst?[series[l].year]:[]).join(', ')+')<p class="hint">Schlechtwetterrisiko bedeutet höchstens '+maxBad+' passende Tage. Auch Hitze, Kälte, Wind oder zu wenig Sonne zählen.</p>');
- html('annual',table(['Jahr','Passende Tage','Sonne / Tag','Niederschlag / Tag','3+ ungeeignet in Folge'],series.map(y=>{let a=stats([y],i);return [false,y.year,a.mean+' / '+lengthDays,value(a.m[2],2),value(a.m[1],1),lengthDays<3?'–':a.three?'Ja':'Nein']}).reverse()));
- html('deltaText','<b>'+ (win.join()!==raw.map(x=>x.start).join()?'Die besten Starttermine ändern sich.':'Die besten Starttermine bleiben gleich.')+'</b> Nur ERA5 · '+bestText(raw)+' (Ø '+fmt(raw[0].mean,2)+').');
+ html('stats',x.mean==null?'<p>Für diese Reise fehlen Werte in '+x.counts.filter(v=>v==null).length+' von '+k+' Jahren.</p>':card(fmt(x.mean)+' / '+lengthDays,'Ø passende Tage')+card(Math.round(x.ok*k)+' von '+k,'Jahre mit ≥ '+minGood+' passend')+card(pct(x.bad),'Höchstens '+maxBad+' passend')+(lengthDays>2?card(pct(x.three),'3+ ungeeignete Tage in Folge'):card(value(x.m[2],2),'Ø Sonnenschein')));
+ const block=series.flatMap(y=>trip(y,i)),winds=block.filter(d=>Number.isFinite(d[3])),measured=winds.filter(d=>d.sources[3]).length;
+ const cutoff=num('wind'),over=winds.filter(d=>d[3]>cutoff).length;
+ const exposed=places[n][2]>=1800||Math.abs(places[n][2]-terrain[n])>=500;
+ message('windInfo','Wind über '+fmt(cutoff,Number.isInteger(cutoff)?0:1)+' km/h · '+(winds.length?over+' von '+winds.length+' Tagen ('+pct(over/winds.length)+')':'keine Daten')+
+  (settings[4]==null?' · außerhalb der Bewertung':' · zählt zur Bewertung')+' · '+measured+' gemessen, '+(winds.length-measured)+' aus ERA5.'+
+  (exposed&&measured<block.length?' In Gipfellagen kann ERA5 den Wind stark unterschätzen.':''));
+ $('windInfo').className=exposed&&measured<block.length?'notice':'hint';
+ html('risk',x.mean==null?'Keine Risikobewertung bei fehlenden Werten.':'Median <b>'+fmt(x.med)+'</b> · Niedrigster Wert <b>'+x.worst+' / '+lengthDays+'</b> ('+x.counts.flatMap((v,l)=>v===x.worst?[series[l].year]:[]).join(', ')+')<p class="hint">Schlechtwetterrisiko bedeutet höchstens '+maxBad+' passende Tage. Es gelten nur die aktivierten Kriterien.</p>');
+ html('annual',table(['Jahr','Passende Tage','Sonne / Tag','Niederschlag / Tag','3+ ungeeignet in Folge'],series.map(y=>{let a=stats([y],i);return [false,y.year,a.mean==null?'–':a.mean+' / '+lengthDays,value(a.m[2],2),value(a.m[1],1),a.mean==null||lengthDays<3?'–':a.three?'Ja':'Nein']}).reverse()));
+ html('deltaText',!best.length||!raw.length?'Für den ERA5-Vergleich fehlen aktive Kriterien.':'<b>'+ (win.join()!==raw.map(x=>x.start).join()?'Die besten Starttermine ändern sich.':'Die besten Starttermine bleiben gleich.')+'</b> Nur ERA5 · '+bestText(raw)+' (Ø '+fmt(raw[0].mean,2)+').');
  sourcesView();historyTable();heat();stability();comparison()
 }
 function sortWeeks(j){dir=sortBy===j?-dir:([0,3,6,7].includes(j)?1:-1);sortBy=j;historyTable()}
 function historyTable(){
  const cells=x=>[x.start,x.mean,x.m[2],x.wet,x.m[0],x.ok,x.bad,x.three,x.med,x.worst];
- let a=shortList(rankedStarts().map(s=>r[s]).sort((x,y)=>dir*(cells(x)[sortBy]-cells(y)[sortBy])),'moreHistory');
- html('weeks',table(['Reisezeitraum','Ø gut','Sonne / Tag','Ø Regentage','Ø Temp.','≥ '+minGood+' gut','≤ '+maxBad+' gut','3+ in Folge¹','Median','Minimum'].map((h,j)=>'<button onclick="sortWeeks('+j+')">'+h+(j===sortBy?(dir>0?' ↑':' ↓'):' ↕')+'</button>'),a.map(x=>[x.start===i,button(x.start),fmt(x.mean),value(x.m[2],2),fmt(x.wet),value(x.m[0],0),pct(x.ok),pct(x.bad),lengthDays<3?'–':pct(x.three),fmt(x.med),x.worst]))+'<p class="hint">¹ Mindestens drei ungeeignete Tage hintereinander. Wochentage beziehen sich auf das Planungsjahr. Verglichen werden identische Startdaten.</p>')
+ let a=shortList(rankedStarts().map(s=>r[s]).sort((x,y)=>(x.mean==null)-(y.mean==null)||dir*(cells(x)[sortBy]-cells(y)[sortBy])),'moreHistory');
+ html('weeks',table(['Reisezeitraum','Ø gut','Sonne / Tag','Ø Regentage','Ø Temp.','≥ '+minGood+' gut','≤ '+maxBad+' gut','3+ in Folge¹','Median','Minimum'].map((h,j)=>'<button onclick="sortWeeks('+j+')">'+h+(j===sortBy?(dir>0?' ↑':' ↓'):' ↕')+'</button>'),a.map(x=>[x.start===i,button(x.start),fmt(x.mean),value(x.m[2],2),fmt(x.wet),value(x.m[0],0),pct(x.ok),pct(x.bad),lengthDays<3?'–':pct(x.three),fmt(x.med),x.worst??'–']))+'<p class="hint">¹ Mindestens drei ungeeignete Tage hintereinander. Wochentage beziehen sich auf das Planungsjahr. Verglichen werden identische Startdaten.</p>')
 }
 function heat(){
  const j=num('hm'),risk=j===9,quality=j===8;
@@ -236,23 +265,23 @@ function heat(){
  for(let l=k-1;l>=0;l--){
   out+='<b>'+(series[l].year+Number(selectedMonth.slice(0,4))-2027)+'</b>';
   for(const a of cols){
-   const d=series[l][series[l].offset[a]],level=quality?+good(d):risk?+(r[a].counts[l]<=maxBad):scales[j].filter(t=>d[j]>=t).length;
-   out+='<button aria-label="'+de(dates[a])+' '+(j>=8?labels[level]:value(d[j],j))+'" class="'+((risk?a===i:a>=i&&a<i+lengthDays)?'focus':'')+'" style="background:'+colors[level]+'" onmouseenter="readDay('+l+','+a+')" onfocus="readDay('+l+','+a+')" onclick="readDay('+l+','+a+')"></button>'
+   const d=series[l][series[l].offset[a]],level=j<8&&d[j]==null?-1:quality?(good(d)==null?-1:+good(d)):risk?(r[a].counts[l]==null?-1:+(r[a].counts[l]<=maxBad)):scales[j].filter(t=>d[j]>=t).length;
+   out+='<button aria-label="'+de(dates[a])+' '+(level<0?'Daten fehlen':j>=8?labels[level]:value(d[j],j))+'" class="'+((risk?a===i:a>=i&&a<i+lengthDays)?'focus':'')+'" style="background:'+(level<0?'#d8dcdd':colors[level])+'" onmouseenter="readDay('+l+','+a+')" onfocus="readDay('+l+','+a+')" onclick="readDay('+l+','+a+')"></button>'
   }
  }
  html('cells',out);readDay(k-1,cols.includes(i)?i:cols[0]);
- message('maphint',risk?'Jede Spalte zeigt die Reise ab diesem Tag.':'Zelle für Tageswerte wählen. Umrandet ist die ausgewählte Reise. Der 29. Februar zählt innerhalb einer Reise mit, hat aber keine eigene Spalte.')
+ message('maphint',(j>=8?'Grau bedeutet fehlende Kriterienwerte. ':'')+(j===5||j===6?'Ab 0,5 mm zählt eine Niederschlagsstunde. Grau bedeutet fehlende Stundenwerte. Die gesamte Niederschlagsmenge zählt für die Wanderbewertung.':risk?'Jede Spalte zeigt die Reise ab diesem Tag.':'Zelle für Tageswerte wählen. Umrandet ist die ausgewählte Reise. Der 29. Februar zählt innerhalb einer Reise mit, hat aber keine eigene Spalte.'))
 }
 function readDay(l,a){
  const y=series[l],d=y[y.offset[a]],t=y.first+ms*y.offset[a];
- html('readout',num('hm')===9?'<b>'+week(a)+' · '+new Date(t).getUTCFullYear()+'</b> · '+r[a].counts[l]+' / '+lengthDays+' passend':'<b>'+de(t)+new Date(t).getUTCFullYear()+' · '+(good(d)?'Passend':'Ungeeignet')+'</b> · '+[0,4,1,5,6,2,3,7].map(j=>names[j]+' '+value(d[j],j)+' ('+(d.sources[fieldFor[j]]?.[2]||'ERA5')+')').join(' · '))
+ html('readout',num('hm')===9?'<b>'+week(a)+' · '+new Date(t).getUTCFullYear()+'</b> · '+(r[a].counts[l]==null?'Daten fehlen':r[a].counts[l]+' / '+lengthDays+' passend'):'<b>'+de(t)+new Date(t).getUTCFullYear()+' · '+(good(d)==null?'Daten fehlen':good(d)?'Passend':'Ungeeignet')+'</b> · '+[0,4,1,5,6,2,3,7].map(j=>names[j]+' '+value(d[j],j)+' ('+(d.sources[fieldFor[j]]?.[2]||'ERA5')+')').join(' · '))
 }
 function stability(){
  const j=num('sm'),limit=[1,.5,.5,3,1,.5,.5,5,10,10][j],unit=j>=8?' Prozentpunkte':units[j];
- html('stablehint','Nach passenden Tagen im gewählten Rückblick sortiert. '+(j===8?'Anteil der Jahre mit mindestens '+minGood+' passenden Tagen. ':j===9?'Anteil der Jahre mit höchstens '+maxBad+' passenden Tagen. ':'Tagesmittel im Reisezeitraum. ')+'Spannweite über geladene Zeiträume. Grün bis '+fmt(limit)+unit+', Gelb bis '+fmt(2*limit)+unit+', darüber Rot. Orientierungswerte, keine Prognose.'+(full.length<25?' Weitere Jahre im Export unvollständig.':''));
+ html('stablehint','Nach passenden Tagen im gewählten Rückblick sortiert. '+(j===8?'Anteil der Jahre mit mindestens '+minGood+' passenden Tagen. ':j===9?'Anteil der Jahre mit höchstens '+maxBad+' passenden Tagen. ':'Tagesmittel im Reisezeitraum. ')+((j===5||j===6)?'Nur vollständige Stundenreihen. Fehlende Werte erscheinen als Strich. ':'')+'Spannweite über geladene Zeiträume. Grün bis '+fmt(limit)+unit+', Gelb bis '+fmt(2*limit)+unit+', darüber Rot. Orientierungswerte, keine Prognose.'+(full.length<25?' Weitere Jahre im Export unvollständig.':''));
  html('matrix',table(['Zeitraum',...periods.map(y=>y+' J.'),'Spannweite'],shortList(rankedStarts(),'moreStable').map(a=>{
- let vals=rankings.filter(Boolean).map(z=>metric(z[a],j)),delta=Math.max(...vals)-Math.min(...vals);
- return [a===i,button(a),...periods.map((_,l)=>vals[l]==null?'–':value(vals[l],j)),vals.length<2?'–':'<span class="dot" style="background:'+(delta<=limit+1e-8?'#329268':delta<=limit*2+1e-8?'#e7b246':'#ce6849')+'"></span>'+fmt(delta)+(j>=8?' Pp.':unit)]
+ let vals=rankings.map(z=>z?metric(z[a],j):null),valid=vals.filter(Number.isFinite),delta=Math.max(...valid)-Math.min(...valid);
+ return [a===i,button(a),...periods.map((_,l)=>vals[l]==null?'–':value(vals[l],j)),valid.length<2?'–':'<span class="dot" style="background:'+(delta<=limit+1e-8?'#329268':delta<=limit*2+1e-8?'#e7b246':'#ce6849')+'"></span>'+fmt(delta)+(j>=8?' Pp.':unit)]
  })));
  html('blocktitle','Fünfjahresblöcke · '+week(i));
  html('blocks',table(['Zeitraum',names[j],'Ø gute Tage','Ø Temperatur','Sonne / Tag','Niederschlag / Tag'],periods.filter(y=>y<=full.length).map(y=>{
@@ -302,9 +331,9 @@ function comparison(){
   const valid=pairs.filter(p=>p[1]?.[j]!=null);
   return [false,names[j],valid.length+' / '+pairs.length,...[0,1].map(m=>valid.length?value(avg(valid.map(p=>p[m][j])),j):'–')]
  });
- for(const indices of [[0,1,2,3],[0,1]]){
-  const valid=pairs.filter(p=>indices.every(j=>p[1]?.[j]!=null));
-  rows.push([false,indices.length===4?'Alle Kriterien':'Temperatur & Niederschlag',valid.length+' / '+pairs.length,...[0,1].map(m=>valid.length?pct(avg(valid.map(p=>+(indices.length===4?good(p[m]):p[m][0]>=settings[0]&&p[m][0]<=settings[1]&&p[m][1]<=settings[2])))):'–')])
+ for(const indices of [activeFields(),[0,1]]){
+  const valid=pairs.filter(p=>indices.every(j=>p[1]?.[j]!=null&&p[0]?.[j]!=null));
+  rows.push([false,indices.length>2?'Alle Kriterien':'Temperatur & Niederschlag',valid.length+' / '+pairs.length,...[0,1].map(m=>valid.length?pct(avg(valid.map(p=>+(indices.length>2?good(p[m]):p[m][0]>=settings[0]&&p[m][0]<=settings[1]&&p[m][1]<=settings[2])))):'–')])
  }
  html('comparison','<p class="hint">'+week(i)+' · '+k+' Jahre · Station '+id+' · '+(z-places[n][2])+' m Höhenunterschied</p>'+(d>10||Math.abs(z-places[n][2])>250?'<p class="notice">Großer Abstand oder Höhenunterschied. Nur eingeschränkt vergleichbar.</p>':'')+'<div class="scroll">'+table(['Ø pro Tag','Vergleichstage','ERA5',label],rows)+'</div><p class="hint">Nur vollständige Tage auf beiden Seiten. Die manuelle Auswahl dient dem Vergleich. Neu geladene Messungen fließen bei ausreichender Abdeckung automatisch ein.</p>')
 }
@@ -313,8 +342,8 @@ function targets(){
  const rows=Object.keys(places).map((m,index)=>{
   const label='<button onclick="chooseIndex('+index+')">'+m+'</button>',h=places[m][2],height=h+' m'+(h>=1800||Math.abs(h-terrain[m])>=500?' ⚠':'');
   if(!available(m,ys))return [false,label,height,'–','Daten fehlen','–','–','–'];
-  const yy=m===n?series:timeline(m,ys,true),best=byScore(yy),x=best[0],all=yy.flat(),count=sum(all.map(day=>[0,1,2,3].filter(j=>day.sources[j]).length));
-  return [m===n,label,height,count?fmt(100*count/(all.length*4))+' %':'ERA5',bestText(best),fmt(x.mean),pct(x.ok),pct(x.bad)]
+  const yy=m===n?series:timeline(m,ys,true),best=byScore(yy),x=best[0]||{},all=yy.flat(),count=sum(all.map(day=>activeFields().filter(j=>day.sources[fieldFor[j]]).length));
+  return [m===n,label,height,count?fmt(100*count/(all.length*activeFields().length))+' %':'ERA5',bestText(best),fmt(x.mean),pct(x.ok),pct(x.bad)]
  });
  html('targets',table(['Ort','Zielhöhe','Messanteil','Beste Anreise','Ø gut','≥ '+minGood+' gut','≤ '+maxBad+' gut'],rows))
 }
@@ -338,13 +367,13 @@ function modelView(){
  }
  const rows=models.map(m=>{
   const id=keyFor(n,m),yy=timeline(id,ys),best=byScore(yy);
-  return [false,labels[m],bestText(best),fmt(best[0].mean,2),value(avg(yy.flat().map(d=>d[j])),j),pairs.length?value(avg(pairs.map(([t,v])=>Math.abs(dayAt(id,t)[j]-v))),j):'–']
+  return [false,labels[m],bestText(best),fmt(best[0]?.mean,2),value(avg(yy.flat().map(d=>d[j])),j),pairs.length?value(avg(pairs.map(([t,v])=>Math.abs(dayAt(id,t)[j]-v))),j):'–']
  });
  const complete=ys.filter(y=>{
-  for(let t=dateFor(dates[0],y);t<=dateFor(dates.at(-1),y);t+=ms)if(![0,1,2,3].every(q=>dayAt(station,t)?.[q]!=null))return false;
+  for(let t=dateFor(dates[0],y);t<=dateFor(dates.at(-1),y);t+=ms)if(!activeFields().every(q=>dayAt(station,t)?.[q]!=null))return false;
   return true
  });
- html('modeltable',table(['Quelle','Beste Anreise','Ø passende Tage','Ø '+names[j],'Ø abs. Fehler'],rows)+'<p class="hint">'+(pairs.length?'Referenz '+$('station').selectedOptions[0].textContent+' · '+pairs.length+' Messtage.':'Keine vollständigen Vergleichstage für diese Messgröße.')+'</p>'+(complete.length?'<h3>Gemeinsame vollständige Messjahre · '+complete.join(', ')+'</h3>'+table(['Quelle','Beste Anreise','Ø passend'],[station,...models].map((m,l)=>{const a=byScore(timeline(l?keyFor(n,m):station,complete));return [false,l?labels[m]:'Station',bestText(a),fmt(a[0].mean,2)]})):'' ))
+ html('modeltable',table(['Quelle','Beste Anreise','Ø passende Tage','Ø '+names[j],'Ø abs. Fehler'],rows)+'<p class="hint">'+(pairs.length?'Referenz '+$('station').selectedOptions[0].textContent+' · '+pairs.length+' Messtage.':'Keine vollständigen Vergleichstage für diese Messgröße.')+'</p>'+(complete.length?'<h3>Gemeinsame vollständige Messjahre · '+complete.join(', ')+'</h3>'+table(['Quelle','Beste Anreise','Ø passend'],[station,...models].map((m,l)=>{const a=byScore(timeline(l?keyFor(n,m):station,complete));return [false,l?labels[m]:'Station',bestText(a),fmt(a[0]?.mean,2)]})):'' ))
 }
 
 let asof;
@@ -370,7 +399,7 @@ async function initialize(){
  if(!response.ok)throw Error('Wetterarchiv fehlt');
  const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
  ({places,near,terrain,weather,asof}=await new Response(stream).json());
- message('stamp','Archiv bis '+asof+' · Version 2026-12-27-1c181eac');
+ message('stamp','Archiv bis '+asof+' · Version 2026-12-27-9febda88');
 }
 async function install(){
  if(!navigator.serviceWorker)return;
@@ -400,7 +429,10 @@ async function refresh(reset=true,count=k){
   stars();markRange();prepare();
   if(reset){sortBy=1;dir=-1;expandRows=false}
   html('periods',periods.map(y=>'<button class="'+(k===y?'on':'')+'" onclick="k='+y+';refresh()">'+y+' Jahre</button>').join(''));
-  message('rules','Wandertag · '+settings[0]+' bis '+settings[1]+' °C · ≤ '+settings[2]+' mm · ≥ '+settings[3]+' h Sonne · ≤ '+settings[4]+' km/h');
+  message('rules','Wandertag anpassen · '+settings[0]+' bis '+settings[1]+' °C · ≤ '+settings[2]+' mm · ≥ '+settings[3]+' h Sonne'+
+   (settings[4]==null?'':' · Wind ≤ '+settings[4]+' km/h')+
+   (settings[5]==null?'':' · Böen ≤ '+settings[5]+' km/h')+
+   (settings[6]==null?'':' · ≥ '+settings[6]+' h trocken'));
   if(!available(n,years(count))){
    message('feedback','Im Export fehlen Daten für diese Auswahl. Bitte kürzeren Rückblick oder anderes Zeitfenster wählen.');return
   }
@@ -439,7 +471,15 @@ function placeMenu(){
 }
 function initControls(){
  placeMenu();
- html('criteria',params.map(([id,label,v,min,max])=>'<label>'+label+'<input id="'+id+'" type="number" step="0.5" min="'+min+'" max="'+max+'" required value="'+v+'"></label>').join('')+'<button id="reset">Zurücksetzen</button>');
+ const input=([id,label,v,min,max],optional)=>'<div><label for="'+id+'">'+label+'</label><input id="'+id+'" type="number" step="'+(id==='dry'?1:0.5)+'" min="'+min+'" max="'+max+'" required value="'+v+'" '+(optional?'disabled':'')+'></div>';
+ html('criteria','<div class="rulegrid">'+params.slice(0,4).map(p=>input(p,false)).join('')+'</div><h3>Weitere Kriterien</h3><div class="rulegrid extras">'+params.slice(4).map(p=>
+   '<div class="extra"><input type="checkbox" id="enable-'+p[0]+'" aria-label="'+p[1]+' berücksichtigen">'+input(p,true).replace('for="'+p[0]+'"','for="enable-'+p[0]+'"').replace('type="number"','aria-label="'+p[1]+'" type="number"')+'</div>').join('')+'</div><button id="reset">Zurücksetzen</button>');
+ for(const [id] of params.slice(4))$('enable-'+id).onchange=()=>{
+  const field=$(id);
+  field.disabled=!$('enable-'+id).checked;
+  if(field.disabled&&(!field.value||!field.validity.valid))field.value=field.defaultValue;
+  refresh()
+ };
  html('toggles',fields.map(j=>'<label><input id="use'+j+'" type="checkbox" '+(j===0?'':'checked')+'> '+fieldTitle[j]+'</label>').join(''));
  $('mode').innerHTML=$('filter').innerHTML;
  for(let id of ['hm','sm']){html(id,options(names));$(id).value='8'}
@@ -457,7 +497,7 @@ function initControls(){
  $('selected').onchange=()=>selectWeek(num('selected'));
  $('retry').onclick=()=>refresh();
  $('place').onchange=()=>refresh();
- $('reset').onclick=()=>{params.forEach(([p,,v])=>$(p).value=v);refresh()};
+ $('reset').onclick=()=>{params.forEach(([p,,v],j)=>{$(p).value=v;if(j>=4){$('enable-'+p).checked=false;$(p).disabled=true}});refresh()};
  for(const [id] of params)$(id).onchange=()=>refresh();
  for(const id of ['autoData',...fields.map(j=>'use'+j)])$(id).onchange=()=>{
   for(const j of fields)$('use'+j).disabled=!$('autoData').checked;
