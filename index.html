@@ -370,7 +370,7 @@ async function initialize(){
  if(!response.ok)throw Error('Wetterarchiv fehlt');
  const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
  ({places,near,terrain,weather,asof}=await new Response(stream).json());
- message('stamp','Archiv bis '+asof+' · Version 2026-12-25-77bd3613');
+ message('stamp','Archiv bis '+asof+' · Version 2026-12-27-1c181eac');
 }
 async function install(){
  if(!navigator.serviceWorker)return;
